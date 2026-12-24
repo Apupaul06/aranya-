@@ -1,233 +1,1247 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ARANYA Digital Herbarium — LIVE Foundation</title>
-<meta name="description" content="Project ARANYA digital herbarium — Saranda ke tagged ped, West Singhbhum, Jharkhand">
+<meta name="description" content="A community-led biodiversity record from the Saranda forests of West Singhbhum, Jharkhand. Project ARANYA, LIVE Foundation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bark:#2f2a24; --leaf:#1f5132; --leaf-2:#2d7a4b;
-    --paper:#f7f5ef; --card:#fff; --line:#e3ded2; --muted:#6c6459;
-  }
-  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--bark);line-height:1.5;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
-  header{background:var(--leaf);color:#fff;padding:22px 16px 20px;padding-top:calc(22px + env(safe-area-inset-top))}
-  header .inner{max-width:720px;margin:0 auto}
-  .brandrow{display:flex;align-items:center;gap:12px}
-  .mark{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:20px}
-  .brand{font-weight:700;letter-spacing:.14em;font-size:15px}
-  .brand small{display:block;font-weight:400;letter-spacing:.02em;font-size:11px;opacity:.85}
-  header p{margin:14px 0 0;font-size:13.5px;opacity:.9;max-width:52ch}
+:root{
+  --forest:#1A3320; --forest-mid:#2D5A3D; --forest-light:#4A7C5E;
+  --sage:#8AAF8E; --sage-light:#B8D4BC;
+  --parchment:#F4EFE3; --parchment-dark:#E8DFC8;
+  --ochre:#B8841A; --ochre-light:#D4A84B;
+  --cream:#FDFAF4; --ink:#1C1812; --ink-mid:#3D3528;
+  --cr:#8B1A1A; --en:#7A3E10; --vu:#6B5A10; --nt:#1A4A3A; --lc:#2D5A3D;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Lora',Georgia,serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
 
-  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
-  .tools{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 0 10px}
-  input[type=search]{
-    width:100%;padding:13px 14px;font-size:16px;border:1px solid var(--line);
-    border-radius:11px;background:#fff;color:var(--bark);-webkit-appearance:none
-  }
-  input[type=search]:focus{outline:2px solid var(--leaf-2);outline-offset:-1px}
-  .filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-  .f{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
-     background:#fff;color:var(--muted);cursor:pointer}
-  .f.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
-  .count{font-size:12.5px;color:var(--muted);padding:2px 2px 10px}
+/* ───────── MASTER NAV ───────── */
+#mnav{background:var(--forest);display:flex;align-items:center;gap:0;min-height:56px;
+  position:sticky;top:0;z-index:999;border-bottom:2px solid var(--ochre);padding:0 clamp(12px,3vw,40px);
+  padding-top:env(safe-area-inset-top)}
+.mnav-brand{display:flex;align-items:center;gap:9px;margin-right:22px;flex-shrink:0;text-decoration:none}
+.mnav-mark{width:30px;height:30px;flex:0 0 30px;border:1.5px solid var(--ochre);border-radius:50%;
+  display:grid;place-items:center;overflow:hidden}
+.mnav-mark img{width:88%;height:88%;object-fit:contain}
+.mnav-name{color:#fff;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.mnav-name span{color:var(--ochre-light)}
+.mnav-tabs{display:flex;overflow-x:auto;flex:1;scrollbar-width:none}
+.mnav-tabs::-webkit-scrollbar{display:none}
+.mnav-tab{background:none;border:none;color:rgba(255,255,255,.62);font-family:'DM Mono',monospace;
+  font-size:.74rem;padding:0 .95rem;min-height:56px;cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;transition:all .2s;letter-spacing:.04em}
+.mnav-tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.mnav-tab.active{color:var(--ochre-light);border-bottom-color:var(--ochre)}
+.mnav-logo{height:30px;width:auto;max-width:112px;object-fit:contain;flex-shrink:0;margin-left:14px;opacity:.95}
 
-  .grid{display:grid;gap:10px}
-  a.item{
-    display:flex;gap:13px;text-decoration:none;color:inherit;background:var(--card);
-    border:1px solid var(--line);border-radius:12px;padding:13px 14px
-  }
-  .thumb{width:74px;height:74px;flex:0 0 74px;border-radius:9px;object-fit:cover;background:#efece3}
-  .body{flex:1;min-width:0}
-  a.item:active{background:#f3f1ea}
-  .nm{font-size:18px;font-weight:700;line-height:1.25}
-  .hi{font-size:14px;color:var(--muted);margin-top:1px}
-  .sc{font-style:italic;font-size:13px;color:var(--leaf-2);margin-top:5px}
-  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .tag{font-size:11.5px;padding:3px 9px;border-radius:6px;background:#f1efe8;color:var(--muted);border:1px solid var(--line)}
-  .tag.id{background:#e8f0e7;color:var(--leaf);border-color:#cfe2cc;font-weight:600;letter-spacing:.04em}
+.ph{display:grid;place-items:center;width:100%;height:100%;min-height:inherit;
+  font-size:2.4rem;background:linear-gradient(135deg,#183A20,#3A6B4A);color:#fff}
+.pimg.ph,.pimg .ph{aspect-ratio:4/3}
+.eimg.ph,.eimg~.ph{aspect-ratio:1/1}
+.fframe .ph{aspect-ratio:4/3}
+.pli-th.ph{width:78px;height:78px;font-size:1.8rem}
 
-  .state{padding:40px 16px;text-align:center;color:var(--muted)}
-  .spinner{width:26px;height:26px;margin:0 auto 12px;border:3px solid var(--line);
-    border-top-color:var(--leaf-2);border-radius:50%;animation:spin .8s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .banner{margin:14px 0 0;padding:10px 13px;border-radius:9px;font-size:12.5px;
-    background:#fdf4e6;border:1px solid #f0dcbd;color:#7a5618}
-  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+.page{display:none}
+.page.active{display:block}
 
-  @media (prefers-color-scheme: dark){
-    :root{--paper:#15181a;--card:#1d2124;--line:#2e3438;--bark:#e8e6e1;--muted:#9aa09f;--leaf:#1b4a2e}
-    input[type=search],.f{background:#1d2124;color:var(--bark)}
-    .tag{background:#242a2d}
-    .tag.id{background:#1f3326;color:#8fd0a3;border-color:#2c4a36}
-    .thumb{background:#242a2d}
-    a.item:active{background:#242a2d}
-    .banner{background:#2a2113;border-color:#4a3c20;color:#e0bd7f}
-  }
+/* ───────── SHARED ───────── */
+.wrap{padding:clamp(34px,5vw,72px) clamp(16px,5vw,80px)}
+.eyebrow{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ochre);margin-bottom:11px;display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:'';display:block;flex:1;height:1px;background:var(--parchment-dark);max-width:70px}
+.eyebrow.light{color:var(--ochre-light)}
+.eyebrow.light::after{background:rgba(138,175,142,.3)}
+h2.title{font-family:'Playfair Display',serif;font-size:clamp(1.55rem,3.2vw,2.5rem);color:var(--forest);
+  line-height:1.16;font-weight:700}
+h2.title em{color:var(--forest-light);font-style:italic;font-weight:400}
+h2.title.light{color:var(--parchment)}
+h2.title.light em{color:var(--sage-light)}
+.lede{margin-top:14px;font-size:.97rem;color:var(--ink-mid);line-height:1.8;max-width:62ch}
+.lede.light{color:var(--sage-light)}
+
+.breadcrumb{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:var(--sage);
+  margin-bottom:13px;text-transform:uppercase}
+.breadcrumb b{color:var(--ochre-light);font-weight:400}
+
+.phead{background:var(--forest);padding:clamp(26px,4vw,44px) clamp(16px,5vw,80px) 0;position:relative;overflow:hidden}
+.phead::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 78% 44%,rgba(74,124,94,.2) 0%,transparent 60%),linear-gradient(160deg,#0D1F12 0%,#1A3320 100%)}
+.phead-in{position:relative;z-index:1}
+.ptitle{font-family:'Playfair Display',serif;font-size:clamp(1.65rem,3.4vw,2.7rem);color:var(--parchment);
+  font-weight:700;line-height:1.12;margin-bottom:7px}
+.ptitle em{color:var(--sage-light);font-style:italic;font-weight:400}
+.psub{font-size:.87rem;color:var(--sage);font-style:italic;margin-bottom:24px}
+
+.tabs{display:flex;gap:0;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--sage);padding:12px 18px;border-bottom:3px solid transparent;cursor:pointer;
+  transition:all .2s;white-space:nowrap;background:none;border-left:0;border-right:0;border-top:0}
+.tab:hover{color:var(--parchment)}
+.tab.active{color:var(--ochre-light);border-bottom-color:var(--ochre);background:rgba(184,132,26,.08)}
+
+.stats{background:var(--parchment-dark);border-bottom:1px solid rgba(184,132,26,.2);
+  padding:18px clamp(16px,5vw,80px);display:flex;gap:0;flex-wrap:wrap}
+.stat{padding:6px clamp(16px,3vw,34px);text-align:center;border-right:1px solid rgba(184,132,26,.25);flex:1 1 auto;min-width:92px}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.6vw,1.7rem);color:var(--forest);font-weight:700;line-height:1}
+.stat-l{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ochre);margin-top:4px}
+
+.chip{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.07em;padding:3px 9px;
+  background:var(--parchment);color:var(--forest-mid);border:1px solid var(--parchment-dark);border-radius:2px;display:inline-block}
+.sbadge{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.08em;padding:3px 9px;border-radius:2px;white-space:nowrap}
+.s-CR{background:#FDF0EE;color:var(--cr);border:1px solid rgba(139,26,26,.25)}
+.s-EN{background:#FDF3E8;color:var(--en);border:1px solid rgba(122,62,16,.25)}
+.s-VU{background:#FAFAEB;color:var(--vu);border:1px solid rgba(107,90,16,.25)}
+.s-NT{background:#EBF5F0;color:var(--nt);border:1px solid rgba(26,74,58,.25)}
+.s-LC{background:#EEF5EC;color:var(--lc);border:1px solid rgba(45,90,61,.25)}
+.s-NA{background:#F1EFE8;color:var(--sage);border:1px solid var(--parchment-dark)}
+
+.empty{padding:54px 22px;text-align:center;border:1px dashed var(--parchment-dark);background:var(--parchment);border-radius:4px}
+.empty-t{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--forest);margin-bottom:8px}
+.empty-d{font-family:'Lora',serif;font-size:.86rem;color:var(--ink-mid);font-style:italic;max-width:46ch;margin:0 auto;line-height:1.75}
+.empty-d code{font-family:'DM Mono',monospace;font-style:normal;background:var(--parchment-dark);padding:1px 6px;border-radius:2px;font-size:.92em}
+
+.banner{margin:0 clamp(16px,5vw,80px);margin-top:16px;padding:11px 14px;border-radius:4px;font-size:.78rem;
+  font-family:'DM Mono',monospace;letter-spacing:.02em;background:#FDF3E0;border:1px solid rgba(184,132,26,.35);color:#7A5618}
+.banner b{color:var(--ochre)}
+
+footer.site{background:var(--ink);padding:40px clamp(16px,5vw,80px) 24px;border-top:2px solid var(--ochre)}
+.frow{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:26px}
+.fbrand{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--parchment)}
+.fbrand span{display:block;font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.14em;color:var(--sage);margin-top:4px;font-style:italic}
+.flinks{display:flex;gap:16px;flex-wrap:wrap}
+.flink{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.07em;color:rgba(245,240,227,.45);
+  text-decoration:none;text-transform:uppercase;cursor:pointer;background:none;border:none}
+.flink:hover{color:var(--sage-light)}
+.flogo{height:84px;width:auto;opacity:.85;margin:4px 0 18px}
+.fbot{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.05em;color:rgba(245,240,227,.25);
+  padding-top:18px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* ───────── HOME ───────── */
+.hero{position:relative;background:var(--forest);overflow:hidden;display:flex;align-items:flex-end;
+  min-height:min(86vh,620px);padding:70px clamp(16px,8vw,120px) clamp(34px,7vh,64px)}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 70% 40%,rgba(74,124,94,.26) 0%,transparent 60%),
+  radial-gradient(ellipse at 18% 82%,rgba(184,132,26,.13) 0%,transparent 50%),
+  linear-gradient(160deg,#0D1F12 0%,#1A3320 42%,#223D2A 100%)}
+.hero-grid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(138,175,142,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(138,175,142,.04) 1px,transparent 1px);background-size:58px 58px}
+.hero-bot{position:absolute;right:-5%;top:-8%;width:56%;opacity:.07;pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:760px}
+.hero-eye{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--ochre-light);letter-spacing:.22em;
+  text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.hero-eye::before{content:'';width:36px;height:1px;background:var(--ochre);flex-shrink:0}
+.hero-t{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,7vw,5rem);color:var(--parchment);
+  line-height:1.04;font-weight:700;margin-bottom:12px}
+.hero-t em{color:var(--sage-light);font-style:italic;font-weight:400;display:block}
+.hero-s{font-family:'Playfair Display',serif;font-size:clamp(.98rem,2vw,1.22rem);color:var(--sage);
+  font-style:italic;margin-bottom:30px;line-height:1.55}
+.hero-stats{display:flex;gap:clamp(20px,4vw,38px);margin-bottom:34px;flex-wrap:wrap}
+.hstat-n{font-family:'Playfair Display',serif;font-size:1.75rem;color:var(--ochre-light);font-weight:600;line-height:1}
+.hstat-l{font-family:'DM Mono',monospace;font-size:.59rem;color:var(--sage);letter-spacing:.11em;
+  text-transform:uppercase;margin-top:5px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 25px;font-family:'DM Mono',monospace;
+  font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  transition:all .22s;border:2px solid var(--ochre);background:var(--ochre);color:var(--forest);margin:0 10px 10px 0}
+.btn:hover{background:transparent;color:var(--ochre-light)}
+.btn.ghost{background:transparent;color:var(--parchment);border:1px solid rgba(245,240,227,.32)}
+.btn.ghost:hover{border-color:var(--sage-light);color:var(--sage-light)}
+
+.strip{background:var(--parchment-dark);border-top:1px solid rgba(184,132,26,.3);border-bottom:1px solid rgba(184,132,26,.3);
+  padding:30px clamp(16px,5vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.sitem{text-align:center;padding:0 14px}
+.sicon{font-size:1.5rem;margin-bottom:7px}
+.slabel{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ochre);margin-bottom:4px}
+.svalue{font-family:'Playfair Display',serif;font-size:.93rem;color:var(--ink-mid);line-height:1.45}
+
+.searchbar{background:var(--parchment-dark);padding:26px clamp(16px,5vw,80px);border-bottom:1px solid rgba(184,132,26,.15)}
+.sinner{display:flex;max-width:680px;border:1.5px solid var(--forest-light);background:var(--cream)}
+.sinput{flex:1;padding:13px 17px;font-family:'Lora',serif;font-size:16px;font-style:italic;color:var(--ink);
+  border:none;background:transparent;outline:none;min-width:0}
+.sbtn{background:var(--forest);color:var(--parchment);border:none;padding:13px 21px;font-family:'DM Mono',monospace;
+  font-size:.65rem;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.sbtn:hover{background:var(--forest-light)}
+.shint{margin-top:10px;font-family:'DM Mono',monospace;font-size:.6rem;color:var(--sage);letter-spacing:.06em}
+.shint span{background:var(--parchment);border:1px solid var(--parchment-dark);padding:2px 8px;margin:3px 3px 0 0;
+  border-radius:2px;cursor:pointer;display:inline-block}
+.shint span:hover{background:var(--cream);color:var(--forest)}
+
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:2px;background:var(--parchment-dark);border:2px solid var(--parchment-dark)}
+.cat{background:var(--cream);padding:30px 26px;cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;text-align:left;border:none;font-family:inherit;display:block;width:100%}
+.cat::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--ochre);
+  transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.cat:hover{background:var(--forest)}
+.cat:hover::before{transform:scaleX(1)}
+.cat:hover .cat-n{color:var(--parchment)}
+.cat:hover .cat-s{color:var(--sage)}
+.cat:hover .cat-c{color:var(--ochre-light)}
+.cat-i{font-size:2rem;margin-bottom:13px;display:block}
+.cat-n{font-family:'Playfair Display',serif;font-size:1.13rem;color:var(--forest);font-weight:600;margin-bottom:4px;transition:color .3s}
+.cat-s{font-family:'Lora',serif;font-size:.76rem;color:var(--forest-light);font-style:italic;margin-bottom:13px;transition:color .3s}
+.cat-c{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.13em;color:var(--ochre);text-transform:uppercase;transition:color .3s}
+
+.featured{background:var(--forest);padding:clamp(34px,5vw,72px) clamp(16px,5vw,80px);position:relative;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px);align-items:center;position:relative;z-index:1}
+.ftitle{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,3rem);color:var(--parchment);font-weight:700;line-height:1.1;margin-bottom:6px}
+.fsci{font-family:'Lora',serif;font-size:.97rem;color:var(--sage);font-style:italic;margin-bottom:20px}
+.ftags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.ftag{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;padding:4px 11px;
+  border-radius:2px;background:rgba(184,132,26,.2);color:var(--ochre-light);border:1px solid rgba(184,132,26,.3)}
+.fdesc{color:var(--sage-light);font-size:.92rem;line-height:1.8;margin-bottom:24px}
+.fdetails{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;margin-bottom:26px;padding:21px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(138,175,142,.15)}
+.dlabel{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:3px}
+.dvalue{font-family:'Lora',serif;font-size:.86rem;color:var(--parchment)}
+.flink2{display:inline-flex;align-items:center;gap:8px;color:var(--ochre-light);font-family:'DM Mono',monospace;
+  font-size:.73rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ochre);
+  padding-bottom:2px;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;transition:gap .2s}
+.flink2:hover{gap:14px}
+.fframe{background:rgba(255,255,255,.05);border:1px solid rgba(138,175,142,.2);padding:14px;position:relative}
+.fframe img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.fcap{position:absolute;bottom:-1px;left:14px;right:14px;background:var(--ochre);padding:7px 14px;
+  font-family:'DM Mono',monospace;font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.entries{background:var(--parchment)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px;background:var(--parchment-dark);margin-top:34px}
+.ecard{background:var(--cream);transition:all .3s;cursor:pointer;overflow:hidden;text-align:left;border:none;
+  font-family:inherit;display:block;width:100%;padding:0}
+.ecard:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(26,51,32,.14);z-index:1;position:relative}
+.eimg{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-bottom:1px solid var(--parchment-dark)}
+.eimg.ph{display:grid;place-items:center;font-size:2.4rem;background:linear-gradient(135deg,var(--forest-mid),var(--forest-light))}
+.ebody{padding:17px 18px;border-left:3px solid transparent;transition:border-color .3s}
+.ecard:hover .ebody{border-left-color:var(--ochre)}
+.ename{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--forest);font-weight:600;margin-bottom:2px}
+.esci{font-family:'Lora',serif;font-size:.76rem;color:var(--forest-light);font-style:italic;margin-bottom:11px}
+.emeta{display:flex;justify-content:space-between;align-items:center;font-family:'DM Mono',monospace;
+  font-size:.58rem;color:var(--sage);letter-spacing:.04em;padding-top:11px;border-top:1px solid var(--parchment-dark);gap:8px}
+
+/* ───────── BROWSE ───────── */
+.blayout{display:grid;grid-template-columns:252px 1fr;align-items:start}
+.sidebar{background:var(--parchment);border-right:1px solid var(--parchment-dark);padding:22px 0;
+  position:sticky;top:56px;max-height:calc(100vh - 56px);overflow-y:auto}
+.sbsec{padding:0 20px 20px;border-bottom:1px solid var(--parchment-dark)}
+.sbsec:last-child{border-bottom:none}
+.sbt{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--ochre);margin-bottom:12px;padding-top:18px;display:flex;justify-content:space-between;align-items:center}
+.fopt{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;font-family:'Lora',serif;
+  font-size:.83rem;color:var(--ink-mid);transition:color .2s}
+.fopt:hover{color:var(--forest)}
+.fopt.on{color:var(--forest);font-weight:500}
+.fchk{width:14px;height:14px;flex-shrink:0;border:1.5px solid var(--parchment-dark);background:var(--cream);
+  display:grid;place-items:center;transition:all .2s}
+.fopt.on .fchk{background:var(--forest);border-color:var(--forest)}
+.fopt.on .fchk::after{content:'✓';color:var(--parchment);font-size:.58rem;font-family:sans-serif}
+.fcount{margin-left:auto;font-family:'DM Mono',monospace;font-size:.59rem;color:var(--sage)}
+.fopt.on .fcount{color:var(--ochre)}
+.content{padding:22px clamp(16px,5vw,80px) 60px;min-width:0}
+.sortbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:14px;flex-wrap:wrap}
+.rcount{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.09em;color:var(--sage);text-transform:uppercase}
+.rcount b{color:var(--forest);font-weight:400}
+.vtoggle{display:flex;border:1px solid var(--parchment-dark)}
+.vbtn{padding:7px 13px;cursor:pointer;background:var(--cream);border:none;font-size:.85rem;color:var(--sage);transition:all .2s}
+.vbtn.active{background:var(--forest);color:var(--parchment)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:2px;background:var(--parchment-dark)}
+.pcard{background:var(--cream);cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1);overflow:hidden;
+  position:relative;text-align:left;border:none;font-family:inherit;display:block;width:100%;padding:0}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(26,51,32,.14);z-index:2}
+.pimg{position:relative;width:100%;aspect-ratio:4/3;background:#fff;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:contain}
+.pimg.ph{display:grid;place-items:center;font-size:2.8rem;background:linear-gradient(135deg,#183A20,#3A6B4A)}
+.ptagf{position:absolute;top:11px;left:11px;background:var(--ochre);color:var(--forest);font-family:'DM Mono',monospace;
+  font-size:.53rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;z-index:1}
+.ptags{position:absolute;top:11px;right:11px;z-index:1}
+.pbody{padding:15px 17px}
+.pname{font-family:'Playfair Display',serif;font-size:1.03rem;color:var(--forest);font-weight:600;margin-bottom:2px;transition:color .2s}
+.pcard:hover .pname{color:var(--ochre)}
+.psci{font-family:'Lora',serif;font-size:.74rem;color:var(--forest-light);font-style:italic;margin-bottom:10px}
+.ploc{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--sage);letter-spacing:.06em;margin-bottom:10px}
+.ploc b{color:var(--ochre);font-weight:400}
+.pchips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.pfoot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;
+  border-top:1px solid var(--parchment-dark);gap:8px}
+.prec{font-family:'DM Mono',monospace;font-size:.57rem;color:var(--sage);letter-spacing:.04em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prec b{color:var(--forest-mid);font-weight:400}
+.pview{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--ochre);letter-spacing:.07em;
+  text-transform:uppercase;opacity:0;transition:opacity .2s;white-space:nowrap}
+.pcard:hover .pview{opacity:1}
+.plist{display:flex;flex-direction:column;gap:2px;background:var(--parchment-dark)}
+.pli{background:var(--cream);display:grid;grid-template-columns:78px 1fr auto;align-items:center;
+  cursor:pointer;transition:all .25s;border-left:3px solid transparent;text-align:left;border-top:0;border-right:0;border-bottom:0;
+  font-family:inherit;width:100%;padding:0}
+.pli:hover{background:var(--parchment);border-left-color:var(--ochre)}
+.pli-th{width:78px;height:78px;object-fit:contain;background:#fff;border-right:1px solid var(--parchment-dark)}
+.pli-th.ph{display:grid;place-items:center;font-size:1.9rem;background:linear-gradient(135deg,#183A20,#3A6B4A)}
+.pli-b{padding:14px 18px;min-width:0}
+.pli-m{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.pli-mi{font-family:'DM Mono',monospace;font-size:.59rem;color:var(--sage);letter-spacing:.05em}
+.pli-mi b{color:var(--ink-mid);font-weight:400}
+.pli-r{padding:14px 18px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex-shrink:0}
+.gridview .plist{display:none}
+.fbtn{display:none;font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.09em;
+  text-transform:uppercase;padding:8px 14px;background:var(--forest);color:var(--parchment);
+  border:none;cursor:pointer}
+.listview .pgrid{display:none}
+
+/* ───────── LOCATION ───────── */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(282px,1fr));gap:2px;background:transparent;margin-bottom:38px}
+.vcard{box-shadow:0 0 0 1px var(--parchment-dark)}
+.vcard{background:var(--cream);padding:21px 20px;cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;border-left:3px solid transparent;text-align:left;border-top:0;border-right:0;border-bottom:0;
+  font-family:inherit;display:block;width:100%}
+.vcard:hover{background:var(--forest);border-left-color:var(--ochre)}
+.vcard:hover .vn{color:var(--parchment)}
+.vcard:hover .vb,.vcard:hover .vc{color:var(--ochre-light)}
+.vcard:hover .vm{color:var(--sage)}
+.vcard:hover .chip{background:rgba(138,175,142,.15);color:var(--sage-light);border-color:rgba(138,175,142,.2)}
+.vb{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin-bottom:6px;transition:color .3s}
+.vn{font-family:'Playfair Display',serif;font-size:1.08rem;color:var(--forest);font-weight:600;margin-bottom:4px;transition:color .3s}
+.vm{font-family:'Lora',serif;font-size:.74rem;color:var(--sage);font-style:italic;margin-bottom:11px;transition:color .3s}
+.vc{font-family:'DM Mono',monospace;font-size:.61rem;color:var(--forest-light);letter-spacing:.07em;margin-bottom:8px;transition:color .3s}
+.vbar{height:3px;background:var(--parchment-dark);margin-bottom:13px}
+.vbar i{display:block;height:100%;background:var(--forest-light)}
+.vchips{display:flex;gap:5px;flex-wrap:wrap}
+.bdiv{display:flex;align-items:center;gap:15px;margin:6px 0 24px;font-family:'DM Mono',monospace;
+  font-size:.61rem;letter-spacing:.19em;color:var(--ochre);text-transform:uppercase}
+.bdiv::before,.bdiv::after{content:'';flex:1;height:1px;background:var(--parchment-dark)}
+.bhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;gap:14px;flex-wrap:wrap}
+.bhead h3{font-family:'Playfair Display',serif;font-size:1.42rem;color:var(--forest);font-weight:700}
+.bhead h3 em{font-style:italic;font-weight:400;color:var(--forest-light)}
+.bhead span{font-family:'DM Mono',monospace;font-size:.63rem;color:var(--sage);letter-spacing:.09em}
+.habbars{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-width:460px}
+.habrow{display:flex;align-items:center;gap:10px}
+.hablab{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--ink-mid);letter-spacing:.04em;width:116px;flex-shrink:0}
+.habbar{flex:1;height:5px;background:var(--parchment-dark)}
+.habbar i{display:block;height:100%;background:var(--forest-mid)}
+.habn{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--sage);width:26px;text-align:right;flex-shrink:0}
+
+/* ───────── VAN SAHELI ───────── */
+.vsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:2px;background:var(--parchment-dark)}
+.vscard{background:var(--cream);overflow:hidden;transition:all .3s;position:relative}
+.vscard:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(26,51,32,.12);z-index:2}
+.vsbar{height:4px;background:var(--ochre)}
+.vshead{background:var(--parchment);padding:19px 19px 15px;display:flex;align-items:flex-start;gap:13px}
+.vsav{width:50px;height:50px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;
+  background:rgba(184,132,26,.12);color:var(--ochre);border:2px solid rgba(184,132,26,.25)}
+.vsname{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--forest);font-weight:600;margin-bottom:3px}
+.vsvill{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ochre)}
+.vsbody{padding:15px 19px 17px}
+.vscount{display:flex;border:1px solid var(--parchment-dark);margin-bottom:13px}
+.vscell{flex:1;padding:8px 9px;text-align:center;border-right:1px solid var(--parchment-dark)}
+.vscell:last-child{border-right:none}
+.vcn{font-family:'Playfair Display',serif;font-size:1.08rem;color:var(--forest);font-weight:600;line-height:1}
+.vcl{font-family:'DM Mono',monospace;font-size:.49rem;letter-spacing:.07em;text-transform:uppercase;color:var(--sage);margin-top:2px}
+.vslab{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:7px}
+.vsitem{font-family:'Lora',serif;font-size:.77rem;color:var(--ink-mid);font-style:italic;display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.vsitem::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--ochre);flex-shrink:0}
+.rec{background:var(--forest);padding:clamp(34px,5vw,56px) clamp(16px,5vw,80px);display:grid;
+  grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px);align-items:center;margin-top:52px}
+.recfacts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.recf{background:rgba(255,255,255,.05);border:1px solid rgba(138,175,142,.15);padding:18px}
+.recfn{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--ochre-light);font-weight:600;line-height:1;margin-bottom:5px}
+.recfl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.11em;text-transform:uppercase;color:var(--sage)}
+
+/* ───────── RARE ───────── */
+.legend{background:#141414;border-bottom:1px solid rgba(255,255,255,.06);padding:17px clamp(16px,5vw,80px);
+  display:flex;gap:24px;flex-wrap:wrap}
+.legitem{display:flex;align-items:center;gap:11px}
+.legtext{font-family:'DM Mono',monospace;font-size:.59rem;letter-spacing:.05em;color:rgba(138,175,142,.6)}
+.sgroup{margin-bottom:46px}
+.shead{display:flex;align-items:center;gap:15px;margin-bottom:21px;padding:16px 19px;border-left:4px solid;flex-wrap:wrap}
+.sh-CR{border-left-color:var(--cr);background:#FDF0EE}
+.sh-EN{border-left-color:var(--en);background:#FDF3E8}
+.sh-VU{border-left-color:var(--vu);background:#FAFAEB}
+.sh-NT{border-left-color:var(--nt);background:#EBF5F0}
+.shb{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.11em;padding:5px 12px;flex-shrink:0;color:#fff}
+.shb.CR{background:var(--cr)} .shb.EN{background:var(--en)} .shb.VU{background:var(--vu)} .shb.NT{background:var(--nt)}
+.sht{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:2px}
+.shd{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.09em;color:var(--sage);text-transform:uppercase}
+.shc{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-left:auto;flex-shrink:0}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px;background:var(--parchment-dark)}
+.spcard{background:var(--cream);position:relative;cursor:pointer;transition:all .3s;text-align:left;border:none;
+  font-family:inherit;display:block;width:100%;padding:0}
+.spcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(26,51,32,.12);z-index:2}
+.spstripe{position:absolute;left:0;top:0;bottom:0;width:4px}
+.sptop{padding:19px 19px 0 23px;display:flex;align-items:flex-start;justify-content:space-between;gap:11px}
+.spc{font-family:'Playfair Display',serif;font-size:1.08rem;color:var(--forest);font-weight:600;margin-bottom:3px}
+.sps{font-family:'Lora',serif;font-size:.77rem;color:var(--forest-light);font-style:italic;margin-bottom:5px}
+.spl{font-family:'DM Mono',monospace;font-size:.57rem;color:var(--sage);letter-spacing:.05em}
+.spl b{color:var(--ochre);font-weight:400}
+.spbody{padding:13px 19px 17px 23px}
+.spnote{font-family:'Lora',serif;font-size:.79rem;color:var(--ink-mid);line-height:1.65;font-style:italic;
+  margin-bottom:13px;padding:10px 12px;background:var(--parchment);border-left:2px solid var(--parchment-dark)}
+.sprow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.spdl{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+.spdv{font-family:'Lora',serif;font-size:.79rem;color:var(--ink-mid)}
+
+/* ───────── ABOUT ───────── */
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,60px);align-items:start}
+.body-text{font-family:'Lora',serif;font-size:.94rem;color:var(--ink-mid);line-height:1.9;margin-bottom:1.15rem}
+.body-text.light{color:var(--sage-light)}
+.pullq{border-left:4px solid var(--ochre);padding:19px 23px;background:#FDF3E0;margin:26px 0}
+.pullq p{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--forest);font-style:italic;line-height:1.65}
+.pullq cite{display:block;font-family:'DM Mono',monospace;font-size:.59rem;letter-spacing:.11em;color:var(--ochre);
+  text-transform:uppercase;margin-top:10px;font-style:normal}
+.tl{display:flex;flex-direction:column}
+.tli{display:grid;grid-template-columns:22px 1fr;gap:0}
+.tlleft{display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.tldot{width:8px;height:8px;border-radius:50%;background:var(--ochre);border:2px solid var(--parchment);flex-shrink:0}
+.tlline{flex:1;width:1px;background:var(--parchment-dark);margin:4px auto}
+.tlb{padding:2px 0 24px 16px}
+.tllab{font-family:'DM Mono',monospace;font-size:.59rem;letter-spacing:.14em;text-transform:uppercase;color:var(--forest-light);margin-bottom:5px}
+.tlt{font-family:'Lora',serif;font-size:.84rem;color:var(--ink-mid);line-height:1.65}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:2px;background:var(--parchment-dark);margin-top:34px}
+.hcard{background:var(--cream);padding:26px 23px;transition:all .3s}
+.hcard:hover{background:var(--forest)}
+.hcard:hover .hct{color:var(--parchment)}
+.hcard:hover .hcd{color:var(--sage-light)}
+.hci{font-size:1.85rem;margin-bottom:13px;display:block}
+.hct{font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--forest);font-weight:600;margin-bottom:8px;transition:color .3s}
+.hcd{font-family:'Lora',serif;font-size:.81rem;color:var(--ink-mid);line-height:1.7;font-style:italic;transition:color .3s}
+.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:34px}
+.howstep{text-align:center;padding:0 12px}
+.hownum{width:58px;height:58px;border-radius:50%;background:var(--parchment-dark);border:2px solid var(--parchment-dark);
+  display:grid;place-items:center;font-size:1.3rem;margin:0 auto 17px;transition:all .3s}
+.howstep:hover .hownum{background:var(--ochre);border-color:var(--ochre)}
+.howlab{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin-bottom:8px}
+.howd{font-family:'Lora',serif;font-size:.81rem;color:var(--ink-mid);line-height:1.6;font-style:italic}
+.supgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:2px;background:rgba(255,255,255,.08);margin-top:32px}
+.supcard{background:rgba(255,255,255,.04);border:1px solid rgba(138,175,142,.12);padding:25px 22px}
+.suporg{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre-light);margin-bottom:10px}
+.supname{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--parchment);font-weight:600;margin-bottom:9px}
+.supdesc{font-family:'Lora',serif;font-size:.81rem;color:var(--sage-light);line-height:1.7;font-style:italic}
+
+/* ───────── RESPONSIVE ───────── */
+@media (max-width:960px){
+  .blayout{grid-template-columns:1fr}
+  .sidebar{display:none;position:static;max-height:none;border-right:none;
+    border-bottom:1px solid var(--parchment-dark);padding:4px 0 10px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  body.filters-open .sidebar{display:grid}
+  .fbtn{display:inline-block}
+  .fgrid,.agrid,.rec{grid-template-columns:1fr}
+  .fframe{order:-1}
+}
+@media (max-width:600px){
+  .mnav-name{font-size:.82rem}
+  .mnav-logo{display:none}
+  .hero{min-height:auto;padding-top:48px}
+  .stat{border-right:none;min-width:76px}
+  .pli{grid-template-columns:62px 1fr}
+  .pli-th{width:62px;height:62px}
+  .pli-r{grid-column:1/-1;flex-direction:row;padding-top:0;padding-bottom:13px}
+  .sprow{grid-template-columns:1fr}
+  .recfacts{grid-template-columns:1fr}
+  .fdetails{padding:16px}
+}
+
+.wfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;margin-top:30px}
+.wfcard{background:var(--cream);box-shadow:0 0 0 1px var(--parchment-dark);display:flex;flex-direction:column}
+.wfstrip{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:var(--parchment-dark);aspect-ratio:3/2}
+.wfstrip img{width:100%;height:100%;object-fit:cover;display:block;background:var(--parchment)}
+.wfstrip img:first-child{grid-row:span 2}
+.wfstrip.one{grid-template-columns:1fr}
+.wfstrip.one img:first-child{grid-row:span 2}
+.wfb{padding:18px 20px 20px}
+.wfho{font-family:var(--serif);font-size:1.3rem;color:var(--forest);line-height:1.2}
+.wfhi{font-size:.92rem;color:var(--sage);margin-top:3px;font-style:italic}
+.wfmeta{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.wftag{font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;padding:4px 9px;
+ background:var(--parchment);color:var(--sage);text-transform:uppercase}
+.wfn{font-family:var(--mono);font-size:.68rem;color:var(--sage);opacity:.75;margin-top:12px}
+.wfask{margin-top:10px;font-size:.84rem;color:var(--sage);line-height:1.5;
+ padding-top:10px;border-top:1px solid var(--parchment-dark)}
+@media(max-width:560px){.wfgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="inner">
-    <div class="brandrow">
-      <div class="mark">🌿</div>
-      <div class="brand">ARANYA<small>LIVE Foundation · Digital Herbarium</small></div>
-    </div>
-    <p>Saranda ke jungle mein tag kiye gaye ped. Naam, gaon ya Tree ID se khojo — ya kisi bhi ped ke tag ka QR scan karo.</p>
-  </div>
-</header>
+<nav id="mnav">
+  <a class="mnav-brand" href="#" onclick="go(0);return false">
+    <span class="mnav-mark">🌿</span>
+    <span class="mnav-name"><span>ARANYA</span> Herbarium</span>
+  </a>
+  <div class="mnav-tabs" id="mtabs"></div>
+  <img class="mnav-logo" id="navlogo" alt="LIVE Foundation">
+</nav>
 
-<div class="wrap">
-  <div class="tools">
-    <input type="search" id="q" placeholder="Sarjoom, Sal, Shorea, ARN-TNT-0001…" autocomplete="off">
-    <div class="filters" id="filters"></div>
+<div id="banner"></div>
+
+<div class="page active" id="page-0"></div>
+<div class="page" id="page-1"></div>
+<div class="page" id="page-2"></div>
+<div class="page" id="page-3"></div>
+<div class="page" id="page-4"></div>
+<div class="page" id="page-5"></div>
+<div class="page" id="page-6"></div>
+
+<footer class="site">
+  <div class="frow">
+    <div>
+      <img class="flogo" id="footlogo" alt="LIVE Foundation Ranchi">
+      <div class="fbrand">ARANYA Digital Herbarium
+        <span>A LIVE Foundation initiative · West Singhbhum, Jharkhand</span>
+      </div>
+    </div>
+    <div class="flinks">
+      <button class="flink" onclick="go(1)">Browse Species</button>
+      <button class="flink" onclick="go(2)">By Location</button>
+      <button class="flink" onclick="go(3)">Van Saheli</button>
+      <button class="flink" onclick="go(4)">Rare Species</button>
+      <a class="flink" href="https://livefoundation.in" target="_blank" rel="noopener">livefoundation.in ↗</a>
+    </div>
   </div>
-  <div id="app"><div class="state"><div class="spinner"></div>Register load ho raha hai…</div></div>
-  <footer>Project ARANYA · West Singhbhum, Jharkhand<br>
-  Reviving Native Biodiversity through Community-led In-situ Conservation</footer>
-</div>
+  <div class="fbot">
+    <span>© <span id="yr"></span> LIVE Foundation · aranya.livefoundation.in</span>
+    <span>Project ARANYA · Supported by HCLTech Grant Edition XI</span>
+  </div>
+</footer>
 
 <script>
-/* ════════════════════════════════════════════════════════
-   CONFIG — t.html mein jo link daala hai, wahi yahan bhi
-   ════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════
+   CONFIG
+   Har tab ko Google Sheet mein: File > Share > Publish to web > CSV
+   Link yahan paste karo. Khali chhoda toh neeche ka built-in
+   snapshot chalega (asli data, bas live nahi).
+   ═══════════════════════════════════════════════════════════════════ */
+
+// "Ethno botanical Species Tracker" tab ka CSV
+const SPECIES_CSV_URL = "";
+// "Orchid Tracker" tab ka CSV
+const ORCHID_CSV_URL = "";
+// "Butterfly Tracker" tab ka CSV
+const BUTTERFLY_CSV_URL = "";
+// QR-tagged tree register (alag sheet) ka CSV — optional
 const SHEET_CSV_URL = "";
-const RECORD_PAGE   = "t.html";
 
-const DEMO_ROWS = [
-  {"Tree ID":"ARN-TNT-0001","Local Name (Ho)":"Sarjoom","Common Name (Hindi)":"Sal","Scientific Name":"Shorea robusta","Family":"Dipterocarpaceae","Habit":"Tree","Block":"Tonto","Photo Link":"photos/ARN-TNT-0001.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-TNT-0002","Local Name (Ho)":"Madkam Daru","Common Name (Hindi)":"Mahua","Scientific Name":"Madhuca longifolia","Family":"Sapotaceae","Habit":"Tree","Block":"Tonto","Photo Link":"photos/ARN-TNT-0002.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-TNT-0003","Local Name (Ho)":"Baru Daru","Common Name (Hindi)":"Kusum","Scientific Name":"Schleichera oleosa","Family":"Sapindaceae","Habit":"Tree","Block":"Tonto","Photo Link":"photos/ARN-TNT-0003.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-TNT-0004","Local Name (Ho)":"Hatna Daru","Common Name (Hindi)":"Asan / Saja","Scientific Name":"Terminalia alata","Family":"Combretaceae","Habit":"Tree","Block":"Noamundi","Photo Link":"photos/ARN-TNT-0004.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-TNT-0005","Local Name (Ho)":"Murud Daru","Common Name (Hindi)":"Palash","Scientific Name":"Butea monosperma","Family":"Fabaceae","Habit":"Tree","Block":"Tonto","Photo Link":"photos/ARN-TNT-0005.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-TNT-0006","Local Name (Ho)":"Rola","Common Name (Hindi)":"Harra","Scientific Name":"Terminalia chebula","Family":"Combretaceae","Habit":"Tree","Block":"Tonto","Photo Link":"photos/ARN-TNT-0006.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-TNT-0007","Local Name (Ho)":"Lupung Daru","Common Name (Hindi)":"Bahera","Scientific Name":"Terminalia bellirica","Family":"Combretaceae","Habit":"Tree","Block":"Noamundi","Photo Link":"photos/ARN-TNT-0007.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-TNT-0008","Local Name (Ho)":"Meral Daru","Common Name (Hindi)":"Amla","Scientific Name":"Phyllanthus emblica","Family":"Phyllanthaceae","Habit":"Tree","Block":"Tonto","Photo Link":"photos/ARN-TNT-0008.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-TNT-0009","Local Name (Ho)":"Tarob Daru","Common Name (Hindi)":"Char / Piar","Scientific Name":"Buchanania lanzan","Family":"Anacardiaceae","Habit":"Tree","Block":"Tonto","Photo Link":"photos/ARN-TNT-0009.jpg","Tag Status":"Pending"},
-  {"Tree ID":"ARN-NMD-0010","Local Name (Ho)":"Kuda Daru","Common Name (Hindi)":"Jamun","Scientific Name":"Syzygium cumini","Family":"Myrtaceae","Habit":"Tree","Block":"Tonto","Photo Link":"photos/ARN-NMD-0010.jpg","Tag Status":"Pending"}
-];
+// Photo folder. Repo root mein hain toh khali chhodo.
+const PHOTO_DIR = "photos/";
 
-const app = document.getElementById("app");
-const qBox = document.getElementById("q");
-const filtersEl = document.getElementById("filters");
+// QR record page (QR ke andar yahi URL hai — mat badalna)
+const RECORD_PAGE = "t.html";
 
-/* Chhobi photos/ folder e thakte pare, ba repo root e. Dono try karo. */
-function altPath(u){
-  if (/^https?:/i.test(u)) return "";
-  return u.indexOf("photos/") === 0 ? u.slice(7) : "photos/" + u;
-}
-function imgTag(cls, url, alt){
-  const a = altPath(url);
-  return '<img' + (cls ? ' class="' + cls + '"' : '') +
-    ' src="' + esc(url) + '"' +
-    (a ? ' data-alt="' + esc(a) + '"' : '') +
-    ' alt="' + esc(alt) + '" loading="lazy"' +
-    ' onerror="if(this.dataset.alt&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt;}' +
-    'else{this.style.display=\'none\';}">';
-}
+// Herbarium sampark
+const CONTACT_EMAIL = "";
 
-function driveImage(url){
-  const m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/.exec(url);
-  return m ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w400" : url;
-}
-const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const clean = v => (v == null ? "" : String(v).trim());
+// Snapshot ki tareekh — banner mein dikhti hai
+const DATA_ASOF = "24 December 2026";
 
-function parseCSV(text){
-  const rows=[]; let row=[],field="",q=false;
-  text=text.replace(/\r\n/g,"\n").replace(/\r/g,"\n");
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(q){ if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else q=false; } else field+=c; }
-    else { if(c==='"') q=true;
-      else if(c===','){ row.push(field); field=""; }
-      else if(c==='\n'){ row.push(field); rows.push(row); row=[]; field=""; }
-      else field+=c; }
-  }
-  if(field!=="" || row.length){ row.push(field); rows.push(row); }
-  return rows;
-}
+const WILDFOODS={"items":[{"slug":"aajang-aa","ho":"Aajang-Aa / Maniyea","hindi":"Sarso shak","photos":[{"f":"wildfoods/wf-aajang-aa-1.jpg","state":""},{"f":"wildfoods/wf-aajang-aa-2.jpg","state":""},{"f":"wildfoods/wf-aajang-aa-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"ambra","ho":"Ambra","hindi":"","photos":[{"f":"wildfoods/wf-ambra-1.jpg","state":""},{"f":"wildfoods/wf-ambra-2.jpg","state":""},{"f":"wildfoods/wf-ambra-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"buruniya","ho":"Buruniya","hindi":"","photos":[{"f":"wildfoods/wf-buruniya-1.jpg","state":""},{"f":"wildfoods/wf-buruniya-2.jpg","state":""},{"f":"wildfoods/wf-buruniya-3.jpg","state":""},{"f":"wildfoods/wf-buruniya-4.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"muiyea","ho":"Muiyea","hindi":"Chiti Shak","photos":[{"f":"wildfoods/wf-muiyea-1.jpg","state":""},{"f":"wildfoods/wf-muiyea-2.jpg","state":""},{"f":"wildfoods/wf-muiyea-3.jpg","state":""},{"f":"wildfoods/wf-muiyea-4.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"chatum-ah","ho":"Chatum-ah","hindi":"Chta Shak","photos":[{"f":"wildfoods/wf-chatum-ah-1.jpg","state":""},{"f":"wildfoods/wf-chatum-ah-2.jpg","state":""},{"f":"wildfoods/wf-chatum-ah-3.jpg","state":""},{"f":"wildfoods/wf-chatum-ah-4.jpg","state":""},{"f":"wildfoods/wf-chatum-ah-5.jpg","state":""},{"f":"wildfoods/wf-chatum-ah-6.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"garumdiya","ho":"Garumdiya","hindi":"","photos":[{"f":"wildfoods/wf-garumdiya-1.jpg","state":""},{"f":"wildfoods/wf-garumdiya-2.jpg","state":""},{"f":"wildfoods/wf-garumdiya-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"karo","ho":"Karo","hindi":"Kekra","photos":[{"f":"wildfoods/wf-karo-1.jpg","state":""},{"f":"wildfoods/wf-karo-2.jpg","state":""},{"f":"wildfoods/wf-karo-3.jpg","state":""},{"f":"wildfoods/wf-karo-4.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"jeeba","ho":"Jeeba","hindi":"","photos":[{"f":"wildfoods/wf-jeeba-1.jpg","state":""},{"f":"wildfoods/wf-jeeba-2.jpg","state":""},{"f":"wildfoods/wf-jeeba-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"kuletua-ut","ho":"Kuletua-ut","hindi":"","photos":[{"f":"wildfoods/wf-kuletua-ut-1.jpg","state":""},{"f":"wildfoods/wf-kuletua-ut-2.jpg","state":""},{"f":"wildfoods/wf-kuletua-ut-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"mata","ho":"Mata","hindi":"","photos":[{"f":"wildfoods/wf-mata-1.jpg","state":""},{"f":"wildfoods/wf-mata-2.jpg","state":""},{"f":"wildfoods/wf-mata-3.jpg","state":""},{"f":"wildfoods/wf-mata-4.jpg","state":""},{"f":"wildfoods/wf-mata-5.jpg","state":""},{"f":"wildfoods/wf-mata-6.jpg","state":"Kachcha"},{"f":"wildfoods/wf-mata-7.jpg","state":"Kachcha"},{"f":"wildfoods/wf-mata-8.jpg","state":"Kachcha"},{"f":"wildfoods/wf-mata-9.jpg","state":"Pakka"},{"f":"wildfoods/wf-mata-10.jpg","state":"Pakka"},{"f":"wildfoods/wf-mata-11.jpg","state":"Pakka"}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"hasa-aa","ho":"Hasa-Aa","hindi":"Mitti shak","photos":[{"f":"wildfoods/wf-hasa-aa-1.jpg","state":""},{"f":"wildfoods/wf-hasa-aa-2.jpg","state":""},{"f":"wildfoods/wf-hasa-aa-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"mulga-aa","ho":"Mulga-Aa","hindi":"Sajina Shak","photos":[{"f":"wildfoods/wf-mulga-aa-1.jpg","state":""},{"f":"wildfoods/wf-mulga-aa-2.jpg","state":""},{"f":"wildfoods/wf-mulga-aa-3.jpg","state":""},{"f":"wildfoods/wf-mulga-aa-4.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"parab-un","ho":"Parab-Un","hindi":"","photos":[{"f":"wildfoods/wf-parab-un-1.jpg","state":""},{"f":"wildfoods/wf-parab-un-2.jpg","state":""},{"f":"wildfoods/wf-parab-un-3.jpg","state":""},{"f":"wildfoods/wf-parab-un-4.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"patta-un","ho":"Patta Un","hindi":"","photos":[{"f":"wildfoods/wf-patta-un-1.jpg","state":""},{"f":"wildfoods/wf-patta-un-2.jpg","state":""},{"f":"wildfoods/wf-patta-un-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"sarua","ho":"Sarua","hindi":"Kachchu","photos":[{"f":"wildfoods/wf-sarua-1.jpg","state":""},{"f":"wildfoods/wf-sarua-2.jpg","state":""},{"f":"wildfoods/wf-sarua-3.jpg","state":""},{"f":"wildfoods/wf-sarua-4.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"singe-ba","ho":"Singe-ba","hindi":"","photos":[{"f":"wildfoods/wf-singe-ba-1.jpg","state":""},{"f":"wildfoods/wf-singe-ba-2.jpg","state":""},{"f":"wildfoods/wf-singe-ba-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""},{"slug":"topi-shak","ho":"Topi Shak","hindi":"","photos":[{"f":"wildfoods/wf-topi-shak-1.jpg","state":""},{"f":"wildfoods/wf-topi-shak-2.jpg","state":""},{"f":"wildfoods/wf-topi-shak-3.jpg","state":""}],"village":"Kudamsada","block":"Tonto","sci":"","season":"","part":"","use":""}],"source":"Kudamsada, Tonto block","asof":"24 December 2026"};
+const BUILTIN={"records":[{"id":"ARANYA-0001","group":"Plant","common":"Kutaja","sci":"Holarrhena pubescens","family":"Apocynaceae","ho":"Toa Daru","hindi":"Kurchi","cat":"Tree","habit":"Tree","use":"Medicinal","status":"LC","block":"Tonto","village":"Hesabera","habitat":"Tropical and subtropical dry to moist deciduous forests, open scrublands, and savanna woodlands across the Indian subcontinent","recorder":"","month":"July","gps":"","photo":"photos/ARANYA-0001.jpg","notes":"","taxon":"","desc":"","useDetail":"Primarily used in traditional medicine. Holarrhena pubescens is primarily used in traditional medicine (such as Ayurveda, Unani, and folk systems) to treat gastrointestinal disorders, most notably amoebic dysentery, chronic diarrhea, and irritable bowel syndrome (IBS). Its stem bark and seeds (known as Indrajav or Kutaja) contain bioactive steroidal alkaloids like conessine that exhibit strong anti-dysenteric and antimicrobial properties","habType":"Mixed Deciduous"},{"id":"ARANYA-0002","group":"Plant","common":"Red Brittlegill / Rosy Russula / Emetic Russula","sci":"Russula sp","family":"Russulaceae","ho":"Ara Ud or Sarjom Ud","hindi":"","cat":"Fungus","habit":"Fungus","use":"Food / Edible","status":"LC","block":"Tonto","village":"Hesabera","habitat":"Moist deciduous and Sal (Shorea robusta) forests, growing directly on damp, humus-rich soil and leaf litter during the monsoon season, forming ectomycorrhizal associations with tree roots.","recorder":"","month":"July","gps":"","photo":"photos/ARANYA-0002.jpg","notes":"","taxon":"Fungus (Basidiomycete Mushroom)","desc":"Terrestrial, fleshy fruiting body (sporocarp) with a brittle, centrally depressed red cap, white gills, and a firm white stalk","useDetail":"Ecological & Culinary (Species-dependent): Plays a vital role in forest nutrient cycling; while a few mild-tasting red Russula species are foraged locally during the monsoon, acrid/peppery species like R. emetica are toxic/inedible and cause gastrointestinal distress.","habType":"Sal Forest"},{"id":"ARANYA-0003","group":"Plant","common":"American Mint","sci":"Mesosphaerum suaveolens","family":"Lamiaceae (Mint family)","ho":"Hasa Ara","hindi":"वन तुलसी/ Vantulsi","cat":"Herb","habit":"Herb","use":"Medicinal","status":"NE","block":"","village":"","habitat":"Open wastelands, roadsides, forest edges, fallow agricultural fields, and disturbed dry-to-moist scrublands across tropical and subtropical India.","recorder":"","month":"July","gps":"","photo":"photos/ARANYA-0003.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Dicotyledon)","desc":"Erect, branching, strongly aromatic annual herb or undershrub (growing 1–2 meters tall) with hairy, 4-angled stems, opposite toothed leaves, and small tubular ribbed calyces bearing bluish-purple flowers.","useDetail":"Insect Repellent & Traditional Medicine: Crushed leaves and smoke from dried stems are widely used as a natural mosquito and stored-grain insect repellent; in folk medicine, infusions and leaf juice treat stomachaches, respiratory congestion, fever, and skin infections.","habType":"Forest Edge / Open"},{"id":"ARANYA-0004","group":"Plant","common":"Jointed Buttonweed / Shaggy Buttonweed / False Buttonweed","sci":"Spermacoce articularis","family":"Rubiaceae","ho":"Hasa Ara","hindi":"मदनघंटी (Madanghanti)","cat":"Herb","habit":"Herb","use":"Medicinal","status":"NE","block":"","village":"","habitat":"Open grasslands, fallow agricultural fields, roadsides, forest clearings, and sandy or lateritic soils across tropical and subtropical India.","recorder":"","month":"July","gps":"","photo":"photos/ARANYA-0004.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Dicotyledon)","desc":"Low-growing, procumbent or ascending annual/perennial hairy herb with 4-angled stems, opposite rough-textured leaves, and small white to pale-lilac funnel-shaped flowers emerging from leaf axils.","useDetail":"Traditional Medicine & Forage: Used in Ayurveda and folk medicine to treat digestive disorders, hemorrhoids, headaches, and wounds; its roasted seeds are also occasionally used as a coffee substitute, and young shoots serve as livestock fodder.","habType":"Forest Edge / Open"},{"id":"ARANYA-0005","group":"Plant","common":"Hare Foot Uraria","sci":"Uraria lagopodioides","family":"Fabaceae (Legume / Pea family)","ho":"Nari","hindi":"पिठवन (Pithvan) / पृश्निपर्णी (Prishniparni) / पीठरण (Pithran)","cat":"Herb","habit":"Herb","use":"Medicinal","status":"NE","block":"","village":"","habitat":"Moist deciduous Sal (Shorea robusta) forests, forest understories, grassy slopes, open scrublands, and roadsides across tropical and subtropical India.","recorder":"","month":"September","gps":"","photo":"photos/ARANYA-0005.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Dicotyledon)","desc":"Low-growing, prostrate or ascending perennial herb/subshrub with woody base, 3-foliolate oval-rounded leaves, and a dense, fuzzy, tail-like terminal flower spike bearing small pale-pink to purplish pea-like flowers.","useDetail":"Traditional & Ayurvedic Medicine: Used as a substitute or ally for Prishniparni (one of the Dashamoola roots) in Ayurveda and folk medicine to treat fever, inflammation, coughs, dysentery, and body aches.","habType":"Sal Forest"},{"id":"ARANYA-0006","group":"Plant","common":"Rugda / Puttu","sci":"Astraeus hygrometricus","family":"Diplocystidiaceae (formerly Astraeaceae)","ho":"Puttu (पुट्टू) / Rugda Ud (रुगड़ा उद)","hindi":"रुगड़ा (Rugda) / फुटका (Futka) / पुट्टू (Puttu)","cat":"Fungus","habit":"Fungus","use":"Food / Edible","status":"NE","block":"","village":"","habitat":"Moist deciduous Sal (Shorea robusta) forests across the Chota Nagpur plateau (Jharkhand, Odisha, Chhattisgarh, West Bengal), growing underground in humus-rich, lateritic soil and leaf litter during the early monsoon, forming an ectomycorrhizal association with Sal tree roots.","recorder":"","month":"September","gps":"","photo":"photos/ARANYA-0006.jpg","notes":"","taxon":"","desc":"Subterranean (hypogeous) globose to irregularly lobed puffball-like fruiting body growing just beneath the soil surface; firm and fleshy when young (edible stage), splitting open into star-like rays at maturity.","useDetail":"Culinary & Livelihood: Highly prized seasonal monsoon delicacy across Jharkhand and the Chota Nagpur plateau, valued for its meat-like texture, high protein/mineral content, and significant seasonal income for forest-dwelling communities.","habType":"Sal Forest"},{"id":"ARANYA-0007","group":"Plant","common":"Creeping Tick Trefoil / Three-flower Beggarweed / Tropical Trefoil","sci":"Grona triflora","family":"Fabaceae (Legume / Pea family)","ho":"Tasadi / Ote-champa","hindi":"कुदालिया (Kudaliya) / तिपतिया (Tipatiya)","cat":"Herb","habit":"Herb","use":"Medicinal","status":"NE","block":"","village":"","habitat":"Open grasslands, forest clearings, grazing lands, roadsides, lawns, and moist lateritic or sandy soils across tropical and subtropical India.","recorder":"","month":"September","gps":"","photo":"photos/ARANYA-0007.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Dicotyledon)","desc":"Low-growing, mat-forming, prostrate perennial herb with slender trailing stems that root at the nodes, small trifoliate leaves with heart-shaped/obovate leaflets, and tiny pink-to-purplish axillary pea flowers.","useDetail":"Traditional Medicine, Forage & Soil Cover: Used in Ayurveda and folk medicine for diarrhea, dysentery, wounds, and skin ulcers; also serves as a nitrogen-fixing groundcover that prevents soil erosion and provides nutritious livestock pasture.","habType":"Forest Edge / Open"},{"id":"ARANYA-0008","group":"Plant","common":"Brittle Orchid / Tiger Orchid","sci":"Acampe praemorsa","family":"Orchidaceae (Orchid family)","ho":"Banda/ Janopa/ Salbanda","hindi":"बांदा (Banda) / रास्ना (Rasna)","cat":"Orchid","habit":"Epiphyte","use":"Medicinal","status":"LC","block":"","village":"","habitat":"Tropical and subtropical moist to dry deciduous forests, clinging to the trunks and branches of mature host trees (especially Sal, Mango, and Mahua) in humid, well-lit forest canopies and woodlands across India.","recorder":"","month":"September","gps":"","photo":"photos/ARANYA-0008.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Monocotyledon / Epiphytic Orchid)","desc":"Stout, slow-growing, monopodial epiphytic herb with thick, leathery, strap-shaped distichous leaves (notched or \"bitten-off\" at the tips) and short, dense clusters of small, fleshy, yellow-and-brown barred flowers.","useDetail":"Traditional & Folk Medicine: Widely used in tribal and Ayurvedic medicine across Jharkhand and peninsular India; pastes and decoctions of the leaves and roots are applied to treat rheumatism, arthritis, bone fractures, sciatica, and joint pain.","habType":"Mixed Deciduous"},{"id":"ARANYA-0009","group":"Plant","common":"Little Tree Plant","sci":"Biophytum sensitivum","family":"Oxalidaceae (Wood sorrel family)","ho":"Japid-sing / Janapid / Durumbihir","hindi":"लजालू (Lajalu) / विपरीत लज्जालु (Viparita Lajjalu) / लक्ष्मणा (Lakshmana)","cat":"Herb","habit":"Herb","use":"Medicinal","status":"NE","block":"","village":"","habitat":"Moist, shady forest floors, Sal (Shorea robusta) woodlands, grasslands, stream banks, and damp wastelands at low to medium elevations across tropical India.","recorder":"","month":"October","gps":"","photo":"photos/ARANYA-0009.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Dicotyledon)","desc":"Small, erect, palm-like annual herb (typically 5–25 cm tall) with an unbranched woody stem topped by a rosette of pinnate leaves (6–14 pairs of leaflets that fold when touched) and slender stalks bearing small yellow flowers.","useDetail":"Traditional & Ayurvedic Medicine: Used in Ayurveda (as one of the sacred Dashapushpam herbs) and tribal medicine to treat inflammation, wounds, asthma, stomachaches, urinary calculi, diabetes, and snakebites.","habType":"Sal Forest"},{"id":"ARANYA-0010","group":"Plant","common":"Blue Fountain Bush / Blue-flowered Glory Tree / Beetle Killer / Hill Glory Bower","sci":"Rotheca serrata","family":"Lamiaceae (Mint family; formerly placed in Verbenaceae)","ho":"Saram-lutur","hindi":"भारंगी (Bharangi) / भोरमाल (Bhormal)","cat":"Shrub","habit":"Shrub","use":"Medicinal","status":"NE","block":"","village":"","habitat":"Moist deciduous forests, Sal (Shorea robusta) forest understories, open scrublands, grassy hill slopes, and stream banks from lowland plains up to around 1,500 meters across the Indian subcontinent and tropical Asia.","recorder":"","month":"October","gps":"","photo":"photos/ARANYA-0010.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Dicotyledon)","desc":"Erect, sparsely branched, slightly woody perennial shrub (typically growing 1–2.5 meters tall) with bluntly 4-angled stems, opposite or whorled (3 per node) coarsely serrated leaves, and long terminal pyramidal panicles of pale-blue to pinkish-lavender flowers with arching stamens.","useDetail":"Traditional Medicine & Wild Food: Its roots and leaves are widely used in Ayurveda and folk medicine to treat respiratory disorders (asthma, chronic cough, bronchitis, sinusitis), fever, rheumatism, and inflammation; its tender young leaves and flower buds are also cooked and eaten as a seasonal monsoon vegetable (saag/bhaji).","habType":"Sal Forest"},{"id":"ARANYA-0011","group":"Plant","common":"Elliptic-leaved Silverweed","sci":"Argyreia elliptica","family":"Convolvulaceae (Morning Glory family)","ho":"Nari / Marang Nari","hindi":"विधारा (Vidhara) / समुद्रसोख (Samudrasokh) / घाव बेल (Ghav Bel) (regional Hindi names applied to Argyreia creepers)","cat":"Climber","habit":"Climber","use":"Medicinal","status":"NE","block":"","village":"","habitat":"Moist deciduous and Sal (Shorea robusta) forests, forest margins, scrublands, and hilly tracts, typically climbing over shrubs and tall trees.","recorder":"","month":"October","gps":"","photo":"photos/ARANYA-0011.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Dicotyledon)","desc":"Large, woody-stemmed perennial twiners/climbing liana with simple, alternate, elliptic-ovate leaves (tapering to a point with prominent curved lateral veins) and funnel-shaped pinkish-purple flowers with a deep magenta throat.","useDetail":"Traditional Medicine & Ecology: In regional folk and Ayurvedic traditions, leaves and roots of Argyreia species are used externally as poultices for wounds, boils, and skin inflammation, and internally as a general tonic; ecologically, the flowers provide an important nectar source for forest bees and butterflies.","habType":"Sal Forest"},{"id":"ARANYA-0012","group":"Plant","common":"Odisha Swan Flower / Dancing Girls Ginger / Dancing Ladies","sci":"Globba orixensis","family":"Zingiberaceae (Ginger family)","ho":"Hasa Ada / Bir Ada","hindi":"","cat":"Herb","habit":"Herb","use":"Medicinal","status":"NE","block":"","village":"","habitat":"Moist, shady forest understories, Sal (Shorea robusta) forests, damp rocky slopes, and stream banks during the monsoon season.","recorder":"","month":"October","gps":"","photo":"photos/ARANYA-0012.jpg","notes":"","taxon":"Flowering Plant (Angiosperm — Monocotyledon)","desc":"Erect, faintly aromatic, rhizomatous perennial herb (typically 40–90 cm tall) with alternate, lance-shaped, pointed ginger-like leaves and a terminal panicle of bright orange-yellow flowers featuring a long, gracefully arched stamen (\"swan's neck\").","useDetail":"Traditional Medicine & Ornamental: In regional tribal medicine across Jharkhand and Odisha, rhizome and root pastes are used externally for swellings, rheumatic pain, and snakebites, and internally for digestive ailments; also valued for its delicate, swan-like blooms.","habType":"Sal Forest"},{"id":"ARANYA_ORCHID_01","group":"Orchid","common":"Gray Orchid","sci":"Vanda tessellata","family":"","ho":"","hindi":"","cat":"Orchid","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"July","gps":"","photo":"photos/ARANYA_ORCHID_01.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_ORCHID_02","group":"Orchid","common":"Small-Flowered Vanda","sci":"Vanda testacea","family":"","ho":"","hindi":"","cat":"Orchid","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"July","gps":"","photo":"photos/ARANYA_ORCHID_02.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_ORCHID_03","group":"Orchid","common":"Brittle Orchid / Tiger Orchid","sci":"Acampe praemorsa","family":"","ho":"","hindi":"","cat":"Orchid","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"July","gps":"","photo":"photos/ARANYA_ORCHID_03.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_ORCHID_04","group":"Orchid","common":"Pencil Orchid","sci":"Luisia zeylanica","family":"","ho":"","hindi":"","cat":"Orchid","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"July","gps":"","photo":"photos/ARANYA_ORCHID_04.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_ORCHID_05","group":"Orchid","common":"Foxtail Orchid","sci":"Rhynchostylis retusa","family":"Orchidaceae","ho":"","hindi":"","cat":"Orchid","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"August","gps":"","photo":"photos/ARANYA_ORCHID_05.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_ORCHID_06","group":"Orchid","common":"Beautiful Giant-Flowered Dendrobium","sci":"Dendrobium formosum","family":"Orchidaceae","ho":"","hindi":"","cat":"Orchid","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"August","gps":"","photo":"photos/ARANYA_ORCHID_06.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_ORCHID_07","group":"Orchid","common":"Fairy Orchids","sci":"Oberonia","family":"Orchidaceae","ho":"","hindi":"","cat":"Orchid","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"August","gps":"","photo":"photos/ARANYA_ORCHID_07.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_01","group":"Butterfly","common":"Grey pansy","sci":"Junonia atlites","family":"Nymphalidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"July","gps":"","photo":"photos/ARANYA_BUTTERFLY_01.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_02","group":"Butterfly","common":"Common Leopard","sci":"Phalanta phalantha","family":"Nymphalidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"July","gps":"","photo":"photos/ARANYA_BUTTERFLY_02.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_03","group":"Butterfly","common":"Angled Castor","sci":"Ariadne ariadne","family":"Nymphalidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"July","gps":"","photo":"photos/ARANYA_BUTTERFLY_03.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_04","group":"Butterfly","common":"Common Grass Yellow","sci":"Eurema hecabe","family":"Pieridae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"July","gps":"","photo":"photos/ARANYA_BUTTERFLY_04.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_05","group":"Butterfly","common":"Plain tiger","sci":"Danaus chrysippus","family":"Nymphalidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"August","gps":"","photo":"photos/ARANYA_BUTTERFLY_05.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_06","group":"Butterfly","common":"Common sailor","sci":"Neptis hylas","family":"Nymphalidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"August","gps":"","photo":"photos/ARANYA_BUTTERFLY_06.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_07","group":"Butterfly","common":"Common evening brown","sci":"Melanitis leda","family":"Nymphalidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"August","gps":"","photo":"photos/ARANYA_BUTTERFLY_07.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_08","group":"Butterfly","common":"Common Silverline","sci":"Cigaritis vulcanus","family":"Lycaenidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"August","gps":"","photo":"photos/ARANYA_BUTTERFLY_08.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_09","group":"Butterfly","common":"Mottled emigrant","sci":"Catopsilia pyranthe","family":"Pieridae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"August","gps":"","photo":"photos/ARANYA_BUTTERFLY_09.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_10","group":"Butterfly","common":"common wanderer","sci":"Pareronia valeria","family":"Pieridae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"September","gps":"","photo":"photos/ARANYA_BUTTERFLY_10.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_11","group":"Butterfly","common":"Chestnut Bob","sci":"Iambrix salsala","family":"Hesperioidea","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"September","gps":"","photo":"photos/ARANYA_BUTTERFLY_11.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_12","group":"Butterfly","common":"Commander butterfly","sci":"Moduza procris","family":"Nymphalidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"September","gps":"","photo":"photos/ARANYA_BUTTERFLY_12.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_13","group":"Butterfly","common":"Dark-branded Bushbrown","sci":"Mycalesis mineus","family":"Nymphalidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"October","gps":"","photo":"photos/ARANYA_BUTTERFLY_13.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_14","group":"Butterfly","common":"Psyche","sci":"Leptosia nina","family":"Pieridae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"October","gps":"","photo":"photos/ARANYA_BUTTERFLY_14.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""},{"id":"ARANYA_BUTTERFLY_15","group":"Butterfly","common":"Common Pierrot","sci":"Castalius rosimon","family":"Lycaenidae","ho":"","hindi":"","cat":"Butterfly","habit":"","use":"","status":"","block":"","village":"","habitat":"","recorder":"","month":"Nov","gps":"","photo":"photos/ARANYA_BUTTERFLY_15.jpg","notes":"","taxon":"","desc":"","useDetail":"","habType":""}],"pending":16};
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Neeche ka code chhedne ki zarurat nahi
+   ═══════════════════════════════════════════════════════════════════ */
+const PAGES=["Home","Browse Species","By Location","Van Saheli","Wild Foods","Rare Species","About"];
+const CAT_META={
+ "Tree":{i:"\ud83c\udf32",s:"Trees and canopy species"},
+ "Shrub":{i:"\ud83c\udf3f",s:"Woody shrubs and undershrubs"},
+ "Climber":{i:"\ud83c\udf43",s:"Vines and climbers"},
+ "Herb":{i:"\ud83c\udf31",s:"Herbs and ground flora"},
+ "Orchid":{i:"\ud83c\udf38",s:"Orchidaceae"},
+ "Fungus":{i:"\ud83c\udf44",s:"Mushrooms and other fungi"},
+ "Butterfly":{i:"\ud83e\udd8b",s:"Butterflies of the landscape"},
+ "Grass / Sedge":{i:"\ud83c\udf3e",s:"Poaceae and Cyperaceae"},
+ "Aquatic / Wetland":{i:"\ud83d\udca7",s:"Riparian and wetland species"}
+};
+const HABIT_TO_CAT={"Tree":"Tree","Bamboo":"Grass / Sedge","Grass":"Grass / Sedge",
+ "Sedge":"Grass / Sedge","Orchid":"Orchid","Epiphyte":"Orchid","Climber":"Climber",
+ "Shrub":"Shrub","Herb":"Herb","Fungus":"Fungus","Aquatic":"Aquatic / Wetland"};
+const LF_MARK="data:image/png;base64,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";
+const STATUS_NAME={CR:"Critically Endangered",EN:"Endangered",VU:"Vulnerable",
+ NT:"Near Threatened",LC:"Least Concern",DD:"Data Deficient",
+ NE:"Not Evaluated",NA:"Not assessed"};
+const STATUS_DESC={CR:"Extremely high risk of extinction in the wild",
+ EN:"Very high risk of extinction in the wild",VU:"High risk of becoming endangered",
+ NT:"Close to qualifying as threatened",
+ DD:"Not enough information to assess the risk",
+ NE:"Not yet assessed against IUCN Red List criteria"};
+
+let DATA=[], DEMO=false, NOTE="", VIEW="grid", Q="", FILT={cat:new Set(),block:new Set(),status:new Set(),use:new Set()};
+
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const cl=v=>v==null?"":String(v).trim();
+const uniq=a=>[...new Set(a.filter(Boolean))];
+const el=id=>document.getElementById(id);
+
+function parseCSV(t){const rows=[];let row=[],f="",q=false;t=t.replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else{if(c==='"')q=true;else if(c===","){row.push(f);f=""}
+   else if(c==="\n"){row.push(f);rows.push(row);row=[];f=""}else f+=c}}
+ if(f!==""||row.length){row.push(f);rows.push(row)}return rows}
+
 function toObjects(rows){
-  let h=rows.findIndex(r=>r.some(c=>clean(c).toLowerCase()==="tree id"));
-  if(h===-1) h=0;
-  const keys=rows[h].map(clean);
-  return rows.slice(h+1).filter(r=>r.some(c=>clean(c)!==""))
-    .map(r=>{const o={};keys.forEach((k,i)=>{if(k)o[k]=clean(r[i]);});return o;})
-    .filter(o=>o["Tree ID"]);
+ const want=["tree id","accession no."];
+ let h=rows.findIndex(r=>r.some(c=>want.indexOf(cl(c).toLowerCase())>=0));
+ if(h===-1)h=0;const keys=rows[h].map(cl);
+ return rows.slice(h+1).filter(r=>r.some(c=>cl(c)!=="")).map(r=>{const o={};
+  keys.forEach((k,i)=>{if(k)o[k]=cl(r[i])});return o})
+  .filter(o=>cl(o["Tree ID"])||cl(o["Accession No."]))}
+
+function driveImg(u){const m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/.exec(u);
+ return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w800":u}
+function altPath(u){u=cl(u);if(!u||/^https?:/i.test(u))return "";
+ const i=u.lastIndexOf("/");
+ return i>=0?u.slice(i+1):PHOTO_DIR+u}
+function imgTag(cls,url,alt,ph){
+ const u=cl(url).split(",")[0].trim();
+ if(!u)return '<div class="'+cls+' ph">'+(ph||"🌿")+'</div>';
+ const a=altPath(u);
+ return '<img class="'+cls+'" src="'+esc(driveImg(u))+'"'+(a?' data-alt="'+esc(a)+'"':'')+
+  ' alt="'+esc(alt||"")+'" loading="lazy" onerror="imgFail(this)">'}
+function imgFail(i){if(i.dataset.alt&&!i.dataset.tried){i.dataset.tried=1;i.src=i.dataset.alt;return}
+ const p=document.createElement("div");p.className=i.className+" ph";p.textContent="🌿";i.replaceWith(p)}
+
+/* row → normalised record */
+function photoPath(p){p=cl(p);if(!p)return "";
+ if(/^https?:/i.test(p))return driveImg(p);
+ return p.indexOf("/")>=0?p:PHOTO_DIR+p}
+
+function statusCode(s){var m=(cl(s).match(/^(CR|EN|VU|NT|LC|DD|NE)\b/i)||[])[1];
+ return m?m.toUpperCase():"NA"}
+
+function fromRec(o){
+ return {id:cl(o.id),ho:cl(o.ho),hi:cl(o.hindi),sci:cl(o.sci),mundari:"",
+  name:cl(o.common)||cl(o.ho)||cl(o.sci)||cl(o.id),
+  family:cl(o.family),habit:cl(o.habit),cat:cl(o.cat),
+  village:cl(o.village),block:cl(o.block),
+  habitat:cl(o.habType)||cl(o.habitat),habitatNote:cl(o.habitat),origin:"",
+  uses:cl(o.use)?[cl(o.use)]:[],
+  status:statusCode(o.status),statusRaw:cl(o.status),threat:"",
+  recorder:cl(o.recorder),photo:photoPath(o.photo),date:cl(o.month),
+  notes:cl(o.notes),tag:"",gbh:"",height:"",lat:"",lon:"",inat:"",
+  group:cl(o.group)||"Plant",taxon:cl(o.taxon),desc:cl(o.desc),
+  useDetail:cl(o.useDetail),gps:cl(o.gps),habType:cl(o.habType)}}
+
+function normTracker(r){
+ var cat=cl(r["Category"]);
+ var habit=cl(r["Habit"]);
+ if(!cat&&habit)cat=HABIT_TO_CAT[habit]||habit;
+ return fromRec({id:r["Accession No."],group:"Plant",
+  common:r["Common Name (English)"],sci:r["Scientific Name"],family:r["Family"],
+  ho:r["Local Name (Ho)"],hindi:r["Local Name (Hindi)"],cat:cat,habit:habit,
+  use:r["Primary Use"],status:r["IUCN Status"],block:r["Block"],village:r["Village"],
+  habitat:r["Habitat"],habType:r["Habitat Type"],recorder:r["Recorded By (Van Saheli)"],
+  month:r["Date"],gps:r["GPS Coordinates"],photo:r["Photo Link"],notes:r["Field Notes"],
+  taxon:r["Taxonomic Group"],desc:r["Description (morphology)"],
+  useDetail:r["Uses \u2014 detail"]||r["Uses - detail"]})}
+
+function normSimple(r,grp){
+ return fromRec({id:r["Accession No."],group:grp,cat:grp,
+  common:r["Common Name"],sci:r["Scientific Name"],family:r["Family"],
+  month:r["Month"]||r["Month Recorded"],photo:r["Photo Link"]})}
+
+function normTree(r){
+ const sci=cl(r["Scientific Name"]), ho=cl(r["Local Name (Ho)"]), hi=cl(r["Common Name (Hindi)"]);
+ const rawStatus=cl(r["Conservation Status"]);
+ const cat=cl(r["Category"])||HABIT_TO_CAT[cl(r["Habit"])]||"";
+ return {
+  id:cl(r["Tree ID"]), ho, hi, sci, mundari:cl(r["Local Name (Mundari)"]),
+  name:ho||hi||sci||cl(r["Tree ID"]),
+  family:cl(r["Family"]), habit:cl(r["Habit"]), cat,
+  village:cl(r["Village"]), block:cl(r["Block"]),
+  habitat:cl(r["Habitat"]), origin:cl(r["Origin"]),
+  uses:cl(r["Traditional Use"]).split(",").map(s=>s.trim()).filter(Boolean),
+  status:statusCode(rawStatus), statusRaw:rawStatus, threat:cl(r["Threat Note"]),
+  recorder:cl(r["Recorded By"]), photo:cl(r["Photo Link"]),
+  date:cl(r["Tagging Date"]), notes:cl(r["Notes"]), tag:cl(r["Tag Status"]),
+  gbh:cl(r["GBH (cm)"]), height:cl(r["Height (m)"]),
+  lat:cl(r["Latitude"]), lon:cl(r["Longitude"]), inat:cl(r["iNaturalist ID"]),
+  group:"Tagged Tree", taxon:"", desc:"", useDetail:"", gps:"", habType:""
+ }}
+
+function norm(r,grp){
+ if(r["Tree ID"]!==undefined&&r["Accession No."]===undefined)return normTree(r);
+ if(grp==="Orchid"||grp==="Butterfly")return normSimple(r,grp);
+ return normTracker(r)}
+
+
+const speciesCount=()=>uniq(DATA.map(t=>t.sci||t.name)).length;
+const recUrl=id=>RECORD_PAGE+"?id="+encodeURIComponent(id);
+function open_(id){location.href=recUrl(id)}
+
+function emptyBox(title,desc){return '<div class="empty"><div class="empty-t">'+title+'</div><div class="empty-d">'+desc+'</div></div>'}
+
+/* ───────── NAV ───────── */
+function go(n){
+ DATA.length&&render(n);
+ document.querySelectorAll(".page").forEach((p,i)=>p.classList.toggle("active",i===n));
+ document.querySelectorAll(".mnav-tab").forEach((b,i)=>b.classList.toggle("active",i===n));
+ window.scrollTo(0,0);
+ history.replaceState(null,"","#"+["home","browse","location","saheli","wild","rare","about"][n])}
+
+/* ───────── 0. HOME ───────── */
+function renderHome(){
+ const cats=Object.keys(CAT_META).map(c=>({c,n:DATA.filter(t=>t.cat===c).length})).filter(x=>x.n>0);
+ const villages=uniq(DATA.map(t=>t.village)), recorders=uniq(DATA.map(t=>t.recorder));
+ const withPhoto=DATA.filter(t=>t.photo);
+ const feat=withPhoto[0]||DATA[0];
+ const recent=[...DATA].reverse().slice(0,4);
+
+ el("page-0").innerHTML=`
+ <section class="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <svg class="hero-bot" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+   <ellipse cx="300" cy="350" rx="250" ry="300" fill="none" stroke="#4A7C5E" stroke-width="1"/>
+   <ellipse cx="300" cy="350" rx="180" ry="220" fill="none" stroke="#4A7C5E" stroke-width=".8"/>
+   <path d="M300 350 Q200 250 150 150 Q250 200 300 350" fill="none" stroke="#4A7C5E" stroke-width=".8"/>
+   <path d="M300 350 Q400 250 450 150 Q350 200 300 350" fill="none" stroke="#4A7C5E" stroke-width=".8"/>
+   <path d="M300 350 Q200 450 150 550 Q250 500 300 350" fill="none" stroke="#4A7C5E" stroke-width=".8"/>
+   <path d="M300 350 Q400 450 450 550 Q350 500 300 350" fill="none" stroke="#4A7C5E" stroke-width=".8"/>
+   <circle cx="300" cy="350" r="8" fill="#4A7C5E"/></svg>
+  <div class="hero-in">
+   <p class="hero-eye">West Singhbhum, Jharkhand</p>
+   <h1 class="hero-t">ARANYA<em>Digital Herbarium</em></h1>
+   <p class="hero-s">A community-led record of the Saranda forests —<br>Tonto &amp; Noamundi Blocks</p>
+   <div class="hero-stats">
+    <div><div class="hstat-n">${speciesCount()}</div><div class="hstat-l">Species recorded</div></div>
+    <div><div class="hstat-n">${DATA.length}</div><div class="hstat-l">Records</div></div>
+    <div><div class="hstat-n">${villages.length}</div><div class="hstat-l">Villages</div></div>
+    <div><div class="hstat-n">${recorders.length}</div><div class="hstat-l">Van Saheli</div></div>
+   </div>
+   <div><button class="btn" onclick="go(1)">Browse all records →</button>
+    <button class="btn ghost" onclick="go(5)">About the herbarium</button></div>
+  </div>
+ </section>
+
+ <div class="strip">
+  <div class="sitem"><div class="sicon">🌳</div><div class="slabel">Project</div>
+   <div class="svalue">ARANYA — community-led forest restoration</div></div>
+  <div class="sitem"><div class="sicon">📍</div><div class="slabel">Where</div>
+   <div class="svalue">Tonto &amp; Noamundi Blocks, West Singhbhum</div></div>
+  <div class="sitem"><div class="sicon">🏅</div><div class="slabel">Supported by</div>
+   <div class="svalue">HCLTech Grant — Biodiversity category</div></div>
+ </div>
+
+ <div class="searchbar">
+  <div class="sinner">
+   <input class="sinput" id="homeq" placeholder="Search by name, local name, family or village…">
+   <button class="sbtn" onclick="homeSearch()">Search</button>
+  </div>
+  <p class="shint">Try: ${uniq(DATA.slice(0,5).map(t=>t.ho||t.hi)).map(s=>'<span onclick="homeSearch(this.textContent)">'+esc(s)+'</span>').join(" ")}</p>
+ </div>
+
+ <section class="wrap">
+  <div class="eyebrow">Explore the collection</div>
+  <h2 class="title">Browse by <em>plant category</em></h2>
+  <p class="lede">Every record comes from the Tree Register — tagged in the field, verified, and published here.</p>
+  <div style="margin-top:34px">
+  ${cats.length?'<div class="cats">'+cats.map(x=>`
+   <button class="cat" onclick="setCat('${esc(x.c)}')">
+    <span class="cat-i">${CAT_META[x.c].i}</span>
+    <div class="cat-n">${esc(x.c)}</div>
+    <div class="cat-s">${esc(CAT_META[x.c].s)}</div>
+    <div class="cat-c">${x.n} ${x.n===1?"record":"records"}</div>
+   </button>`).join("")+'</div>'
+  :emptyBox("Category column abhi khali hai",
+    "Sheet ke <code>Category</code> column mein har ped ka group bharo — Tree &amp; Canopy, Medicinal Plant, Orchid… tab yeh cards apne aap ban jayenge.")}
+  </div>
+ </section>
+
+ ${feat?`<section class="featured">
+  <div class="eyebrow light">Featured record</div>
+  <div class="fgrid" style="margin-top:22px">
+   <div>
+    <h2 class="ftitle">${esc(feat.name)}</h2>
+    <p class="fsci">${esc(feat.sci)}${feat.family?" · "+esc(feat.family):""}</p>
+    <div class="ftags">
+     ${feat.family?'<span class="ftag">'+esc(feat.family)+'</span>':""}
+     ${feat.uses.length?'<span class="ftag">'+esc(feat.uses.join(" · "))+'</span>':""}
+     ${feat.status!=="NA"?'<span class="ftag">'+feat.status+' — '+STATUS_NAME[feat.status]+'</span>':""}
+    </div>
+    ${feat.notes?'<p class="fdesc">'+esc(feat.notes)+'</p>':""}
+    <div class="fdetails">
+     ${feat.ho?'<div><div class="dlabel">Local name (Ho)</div><div class="dvalue">'+esc(feat.ho)+'</div></div>':""}
+     ${feat.hi?'<div><div class="dlabel">Common name</div><div class="dvalue">'+esc(feat.hi)+'</div></div>':""}
+     ${feat.village?'<div><div class="dlabel">Village</div><div class="dvalue">'+esc(feat.village)+'</div></div>':""}
+     ${feat.block?'<div><div class="dlabel">Block</div><div class="dvalue">'+esc(feat.block)+'</div></div>':""}
+     ${feat.habitat?'<div><div class="dlabel">Habitat</div><div class="dvalue">'+esc(feat.habitat)+'</div></div>':""}
+     ${feat.recorder?'<div><div class="dlabel">Recorded by</div><div class="dvalue">'+esc(feat.recorder)+'</div></div>':""}
+     <div><div class="dlabel">Tree ID</div><div class="dvalue">${esc(feat.id)}</div></div>
+    </div>
+    <button class="flink2" onclick="open_('${esc(feat.id)}')">View full entry →</button>
+   </div>
+   <div class="fframe">
+    ${imgTag("","" + feat.photo,feat.name,"🌿")}
+    <div class="fcap"><span>${esc(feat.id)}</span><span>LIVE Foundation</span></div>
+   </div>
+  </div>
+ </section>`:""}
+
+ <section class="wrap entries">
+  <div class="eyebrow">Latest additions</div>
+  <h2 class="title">Recently <em>documented</em></h2>
+  <div class="egrid">
+   ${recent.map(t=>`<button class="ecard" onclick="open_('${esc(t.id)}')">
+    ${imgTag("eimg",t.photo,t.name,"🌿")}
+    <div class="ebody">
+     <div class="ename">${esc(t.name)}</div>
+     <div class="esci">${esc(t.sci)}</div>
+     <div class="emeta"><span>${esc(t.village||t.block||"—")}</span><span>${esc(t.id)}</span></div>
+    </div></button>`).join("")}
+  </div>
+ </section>`;
 }
+function homeSearch(v){const q=v||(el("homeq")?el("homeq").value:"");Q=q;go(1);
+ const b=el("browseq");if(b){b.value=q}renderBrowse()}
+function setCat(c){FILT.cat=new Set([c]);Q="";go(1)}
 
-let ALL=[], BLOCK="";
+/* ───────── 1. BROWSE ───────── */
+function matches(t){
+ if(FILT.cat.size&&!FILT.cat.has(t.cat))return false;
+ if(FILT.block.size&&!FILT.block.has(t.block))return false;
+ if(FILT.status.size&&!FILT.status.has(t.status))return false;
+ if(FILT.use.size&&!t.uses.some(u=>FILT.use.has(u)))return false;
+ if(!Q)return true;
+ const q=Q.toLowerCase();
+ return [t.id,t.ho,t.hi,t.sci,t.mundari,t.family,t.village,t.block,t.habitat,t.cat,t.notes]
+   .some(v=>cl(v).toLowerCase().includes(q))}
 
-function draw(){
-  const q=qBox.value.trim().toLowerCase();
-  const list=ALL.filter(t=>{
-    if(BLOCK && clean(t["Block"])!==BLOCK) return false;
-    if(!q) return true;
-    return ["Tree ID","Local Name (Ho)","Common Name (Hindi)","Scientific Name","Family","Village","Block"]
-      .some(k=>clean(t[k]).toLowerCase().includes(q));
-  });
+function facet(key,get){const m=new Map();
+ DATA.forEach(t=>{const vs=Array.isArray(get(t))?get(t):[get(t)];
+  vs.filter(Boolean).forEach(v=>m.set(v,(m.get(v)||0)+1))});
+ return [...m.entries()].sort((a,b)=>b[1]-a[1])}
 
-  if(!list.length){
-    app.innerHTML='<div class="state">Kuch nahi mila.<br>Doosre naam se khojo — Ho, Hindi ya vaigyanik naam.</div>';
-    return;
-  }
+function fgroup(title,key,items,label){
+ if(!items.length)return "";
+ return `<div class="sbsec"><div class="sbt">${title}
+   ${FILT[key].size?'<span style="cursor:pointer;font-size:.58rem;color:var(--sage)" onclick="clearF(\''+key+'\')">Reset</span>':""}</div>
+  ${items.map(([v,n])=>`<div class="fopt ${FILT[key].has(v)?"on":""}" onclick="toggleF('${key}','${esc(v).replace(/'/g,"\\'")}')">
+    <div class="fchk"></div>${esc(label?label(v):v)}<span class="fcount">${n}</span></div>`).join("")}</div>`}
 
-  app.innerHTML =
-    '<div class="count">'+list.length+' ped</div><div class="grid">'+
-    list.map(t=>{
-      const nm=clean(t["Local Name (Ho)"])||clean(t["Common Name (Hindi)"])||clean(t["Scientific Name"]);
-      const hi=clean(t["Common Name (Hindi)"]);
-      const ph = clean(t["Photo Link"]).split(",")[0].trim();
-      return '<a class="item" href="'+esc(RECORD_PAGE)+'?id='+encodeURIComponent(t["Tree ID"])+'">'+
-        (ph ? imgTag("thumb", driveImage(ph), "") : '')+
-        '<div class="body">'+
-        '<div class="nm">'+esc(nm)+'</div>'+
-        (hi && hi!==nm ? '<div class="hi">'+esc(hi)+'</div>' : '')+
-        (clean(t["Scientific Name"]) ? '<div class="sc">'+esc(t["Scientific Name"])+'</div>' : '')+
-        '<div class="meta"><span class="tag id">'+esc(t["Tree ID"])+'</span>'+
-          (clean(t["Village"]) ? '<span class="tag">'+esc(t["Village"])+'</span>' : '')+
-          (clean(t["Block"]) ? '<span class="tag">'+esc(t["Block"])+'</span>' : '')+
-          (clean(t["Family"]) ? '<span class="tag">'+esc(t["Family"])+'</span>' : '')+
-        '</div></div></a>';
-    }).join("")+'</div>';
-}
+function toggleF(k,v){FILT[k].has(v)?FILT[k].delete(v):FILT[k].add(v);renderBrowse()}
+function clearF(k){FILT[k].clear();renderBrowse()}
+function setView(v){VIEW=v;renderBrowse()}
 
-function buildFilters(){
-  const blocks=[...new Set(ALL.map(t=>clean(t["Block"])).filter(Boolean))].sort();
-  if(blocks.length<2){ filtersEl.innerHTML=""; return; }
-  filtersEl.innerHTML='<button class="f on" data-b="">Sab</button>'+
-    blocks.map(b=>'<button class="f" data-b="'+esc(b)+'">'+esc(b)+'</button>').join("");
-  filtersEl.querySelectorAll(".f").forEach(btn=>{
-    btn.onclick=()=>{
-      BLOCK=btn.dataset.b;
-      filtersEl.querySelectorAll(".f").forEach(x=>x.classList.toggle("on",x===btn));
-      draw();
-    };
-  });
-}
+function renderBrowse(){
+ const list=DATA.filter(matches);
+ const cats=facet("cat",t=>t.cat), blocks=facet("block",t=>t.block),
+       stats=facet("status",t=>t.status), uses=facet("use",t=>t.uses);
 
-qBox.addEventListener("input",draw);
+ el("page-1").innerHTML=`
+ <div class="phead"><div class="phead-in">
+  <div class="breadcrumb">Home › <b>Browse Species</b></div>
+  <h1 class="ptitle">Browse <em>all records</em></h1>
+  <p class="psub">${DATA.length} tagged ${DATA.length===1?"record":"records"} from West Singhbhum</p>
+  <div class="sinner" style="max-width:620px;margin-bottom:22px">
+   <input class="sinput" id="browseq" placeholder="Search name, local name, family…" value="${esc(Q)}" oninput="Q=this.value;renderBrowseList()">
+   <button class="sbtn" onclick="renderBrowseList()">Search</button>
+  </div>
+ </div></div>
+
+ <div class="blayout">
+  <aside class="sidebar">
+   ${fgroup("Category","cat",cats)}
+   ${fgroup("Block","block",blocks)}
+   ${fgroup("Conservation status","status",stats,v=>v==="NA"?"Not assessed":v+" — "+STATUS_NAME[v])}
+   ${fgroup("Traditional use","use",uses)}
+   ${!cats.length&&!blocks.length?'<div class="sbsec"><div class="sbt">Filters</div><div style="font-family:Lora,serif;font-size:.8rem;color:var(--sage);font-style:italic;line-height:1.6">Sheet mein Category, Village aur Traditional Use bharo — filter apne aap aa jayenge.</div></div>':""}
+  </aside>
+  <main class="content">
+   <div class="sortbar">
+    <div class="rcount">Showing <b>${list.length}</b> of ${DATA.length}</div>
+    <div style="display:flex;gap:9px;align-items:center">
+    <button class="fbtn" onclick="document.body.classList.toggle('filters-open')">☰ Filters</button>
+    <div class="vtoggle">
+     <button class="vbtn ${VIEW==="grid"?"active":""}" onclick="setView('grid')" title="Grid">⊞</button>
+     <button class="vbtn ${VIEW==="list"?"active":""}" onclick="setView('list')" title="List">≡</button>
+    </div></div>
+   </div>
+   <div id="plants" class="${VIEW}view">${cards(list)}</div>
+  </main>
+ </div>`}
+
+function renderBrowseList(){const list=DATA.filter(matches);
+ const c=el("plants");if(c)c.innerHTML=cards(list);
+ const r=document.querySelector(".rcount");if(r)r.innerHTML='Showing <b>'+list.length+'</b> of '+DATA.length}
+
+function cards(list){
+ if(!list.length)return emptyBox("Kuch nahi mila","Doosre naam se khojo, ya filter hata do.");
+ return `<div class="pgrid">${list.map(t=>`
+  <button class="pcard" onclick="open_('${esc(t.id)}')">
+   <div class="pimg ${t.photo?"":"ph"}">${t.photo?imgTag("","" + t.photo,t.name):"🌿"}
+    ${t.family?'<div class="ptagf">'+esc(t.family)+'</div>':""}
+    ${t.status!=="NA"?'<div class="ptags"><span class="sbadge s-'+t.status+'">'+t.status+'</span></div>':""}
+   </div>
+   <div class="pbody">
+    <div class="pname">${esc(t.name)}</div>
+    <div class="psci">${esc(t.sci)}</div>
+    <div class="ploc">${t.ho?"Ho: <b>"+esc(t.ho)+"</b>":""}${t.ho&&t.hi?" · ":""}${t.hi?"Hindi: <b>"+esc(t.hi)+"</b>":""}</div>
+    <div class="pchips">${[t.cat,t.village,t.block].filter(Boolean).map(c=>'<span class="chip">'+esc(c)+'</span>').join("")}
+     ${t.uses.slice(0,2).map(u=>'<span class="chip">'+esc(u)+'</span>').join("")}</div>
+    <div class="pfoot"><span class="prec">${t.recorder?"By <b>"+esc(t.recorder)+"</b>":esc(t.id)}</span>
+     <span class="pview">View →</span></div>
+   </div></button>`).join("")}</div>
+ <div class="plist">${list.map(t=>`
+  <button class="pli" onclick="open_('${esc(t.id)}')">
+   ${imgTag("pli-th",t.photo,t.name,"🌿")}
+   <div class="pli-b">
+    <div class="pname">${esc(t.name)}</div>
+    <div class="psci">${esc(t.sci)}${t.family?" · "+esc(t.family):""}</div>
+    <div class="pli-m">
+     ${t.ho?'<span class="pli-mi">Ho: <b>'+esc(t.ho)+'</b></span>':""}
+     ${t.village||t.block?'<span class="pli-mi">📍 <b>'+esc(t.village||t.block)+'</b></span>':""}
+     ${t.recorder?'<span class="pli-mi">By <b>'+esc(t.recorder)+'</b></span>':""}
+     <span class="pli-mi">${esc(t.id)}</span>
+    </div>
+   </div>
+   <div class="pli-r">${t.status!=="NA"?'<span class="sbadge s-'+t.status+'">'+t.status+'</span>':""}
+    ${t.cat?'<span class="chip">'+esc(t.cat)+'</span>':""}</div>
+  </button>`).join("")}</div>`}
+
+/* ───────── 2. BY LOCATION ───────── */
+function renderLocation(){
+ const villages=uniq(DATA.map(t=>t.village));
+ const blocks=uniq(DATA.map(t=>t.block));
+ const habitats=facet("habitat",t=>t.habitat);
+ const max=Math.max(1,...villages.map(v=>DATA.filter(t=>t.village===v).length));
+
+ const blockSection=b=>{
+  const inB=DATA.filter(t=>t.block===b);
+  const vs=uniq(inB.map(t=>t.village));
+  return `<div class="bhead"><h3>${esc(b)} <em>Block</em></h3>
+   <span>${vs.length} ${vs.length===1?"village":"villages"} · ${inB.length} ${inB.length===1?"record":"records"}</span></div>
+  ${vs.length?'<div class="vgrid">'+vs.map(v=>{
+    const rows=inB.filter(t=>t.village===v);
+    const sp=uniq(rows.map(t=>t.sci||t.name)).length;
+    const hab=uniq(rows.map(t=>t.habitat)).slice(0,3);
+    return `<button class="vcard" onclick="filterVillage('${esc(v).replace(/'/g,"\\'")}')">
+     <div class="vb">${esc(b)} Block</div>
+     <div class="vn">${esc(v)}</div>
+     <div class="vm">${hab.length?esc(hab.join(" · ")):"Habitat not recorded yet"}</div>
+     <div class="vc">${sp} ${sp===1?"species":"species"} · ${rows.length} records</div>
+     <div class="vbar"><i style="width:${Math.round(rows.length/max*100)}%"></i></div>
+     <div class="vchips">${hab.map(h=>'<span class="chip">'+esc(h)+'</span>').join("")}</div>
+    </button>`}).join("")+'</div>'
+   :emptyBox("Is block ke gaon abhi darj nahi","Sheet ke <code>Village</code> column mein gaon ka naam bharo.")}`};
+
+ el("page-2").innerHTML=`
+ <div class="phead"><div class="phead-in">
+  <div class="breadcrumb">Home › <b>By Location</b></div>
+  <h1 class="ptitle">Browse by <em>village &amp; location</em></h1>
+  <p class="psub">Records mapped to the forest patch they came from</p>
+ </div></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-n">${villages.length}</div><div class="stat-l">Villages</div></div>
+  <div class="stat"><div class="stat-n">${blocks.length}</div><div class="stat-l">Blocks</div></div>
+  <div class="stat"><div class="stat-n">${speciesCount()}</div><div class="stat-l">Species</div></div>
+  <div class="stat"><div class="stat-n">${DATA.length}</div><div class="stat-l">Records</div></div>
+ </div>
+ <div class="wrap">
+  ${villages.length?blocks.map((b,i)=>(i?'<div class="bdiv">'+esc(b)+' Block</div>':"")+blockSection(b)).join("")
+   :emptyBox("Village column abhi puri tarah khali hai",
+     "Yeh page poora <code>Village</code> column par chalta hai. Field se gaon ke naam bharte hi — Salikuti, Durula, Baihatu, Kudahatu — yahan har gaon ka card, species count aur habitat apne aap ban jayega.")}
+  ${habitats.length?`<div class="eyebrow" style="margin-top:40px">Habitat distribution</div>
+   <div class="habbars">${habitats.map(([h,n])=>`<div class="habrow">
+    <div class="hablab">${esc(h)}</div>
+    <div class="habbar"><i style="width:${Math.round(n/DATA.length*100)}%"></i></div>
+    <div class="habn">${n}</div></div>`).join("")}</div>`:""}
+ </div>`}
+function filterVillage(v){Q=v;FILT.cat.clear();FILT.block.clear();FILT.status.clear();FILT.use.clear();go(1)}
+
+/* ───────── 3. VAN SAHELI ───────── */
+function renderSaheli(){
+ const recs=facet("recorder",t=>t.recorder);
+ const initials=n=>n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+
+ el("page-3").innerHTML=`
+ <div class="phead"><div class="phead-in">
+  <div class="breadcrumb">Home › <b>Van Saheli Records</b></div>
+  <h1 class="ptitle">Van Saheli <em>records</em></h1>
+  <p class="psub">Every record carries the name of the person who documented it</p>
+ </div></div>
+ <div class="wrap">
+  <div class="eyebrow">Community knowledge holders</div>
+  <h2 class="title">Documented by <em>Van Sahelis</em></h2>
+  <p class="lede">The ARANYA herbarium rests on the forest knowledge of Van Sahelis — women from the villages of Tonto and Noamundi. Each entry below is built only from what is recorded in the Tree Register.</p>
+  <div style="margin-top:32px">
+  ${recs.length?'<div class="vsgrid">'+recs.map(([r,n])=>{
+    const rows=DATA.filter(t=>t.recorder===r);
+    const sp=uniq(rows.map(t=>t.sci||t.name));
+    const vill=uniq(rows.map(t=>t.village));
+    const threatened=rows.filter(t=>["CR","EN","VU","NT"].includes(t.status)).length;
+    return `<div class="vscard"><div class="vsbar"></div>
+     <div class="vshead"><div class="vsav">${esc(initials(r))}</div>
+      <div><div class="vsname">${esc(r)}</div>
+       <div class="vsvill">${vill.length?"📍 "+esc(vill.join(", ")):"Village not recorded"}</div></div></div>
+     <div class="vsbody">
+      <div class="vscount">
+       <div class="vscell"><div class="vcn">${n}</div><div class="vcl">Records</div></div>
+       <div class="vscell"><div class="vcn">${sp.length}</div><div class="vcl">Species</div></div>
+       <div class="vscell"><div class="vcn">${threatened}</div><div class="vcl">Threatened</div></div>
+      </div>
+      <div class="vslab">Recorded</div>
+      ${sp.slice(0,3).map(s=>'<div class="vsitem">'+esc(s)+'</div>').join("")}
+      ${sp.length>3?'<div class="vsitem" style="opacity:.6">+ '+(sp.length-3)+' more</div>':""}
+     </div></div>`}).join("")+'</div>'
+   :emptyBox("Recorded By column abhi khali hai",
+     "Yeh page <code>Recorded By</code> column se banta hai. Har ped ke saath jis Van Saheli ne use darj kiya uska naam bharo — phir yahan har didi ka apna card, species count aur village apne aap aa jayega.")}
+  </div>
+ </div>
+ <div class="rec">
+  <div>
+   <div class="eyebrow light">Why this matters</div>
+   <h2 class="title light">Knowledge that belongs to <em>the forest — and to them</em></h2>
+   <p class="body-text light">Van Sahelis are not data collectors. They are custodians of a knowledge system that has kept these forests named and cared for across generations. In this herbarium every species they document carries their name, and their Ho name for the plant is recorded alongside the scientific one.</p>
+  </div>
+  <div class="recfacts">
+   <div class="recf"><div class="recfn">${recs.length}</div><div class="recfl">Recorders in the register</div></div>
+   <div class="recf"><div class="recfn">${DATA.filter(t=>t.recorder).length}</div><div class="recfl">Records with a named recorder</div></div>
+   <div class="recf"><div class="recfn">${DATA.filter(t=>t.ho).length}</div><div class="recfl">Ho names documented</div></div>
+   <div class="recf"><div class="recfn">${uniq(DATA.map(t=>t.village)).length}</div><div class="recfl">Villages represented</div></div>
+  </div>
+ </div>`}
+
+/* ───────── 4. RARE SPECIES ───────── */
+function renderRare(){
+ const order=["CR","EN","VU","NT"];
+ const groups=order.map(c=>[c,DATA.filter(t=>t.status===c)]).filter(([,r])=>r.length);
+ const total=groups.reduce((s,[,r])=>s+r.length,0);
+ const assessed=DATA.filter(t=>t.status!=="NA").length;
+
+ el("page-5").innerHTML=`
+ <div class="phead" style="background:#0D0D0D"><div class="phead-in">
+  <div class="breadcrumb">Home › <b>Rare &amp; Threatened</b></div>
+  <h1 class="ptitle">Rare &amp; <em>threatened</em> species</h1>
+  <p class="psub">IUCN Red List status, as recorded in the Species Tracker</p>
+ </div></div>
+ <div class="legend">
+  ${order.map(c=>`<div class="legitem"><span class="sbadge s-${c}">${c}</span>
+   <span class="legtext">${STATUS_NAME[c]} — ${STATUS_DESC[c]}</span></div>`).join("")}
+ </div>
+ <div class="wrap">
+  ${total?groups.map(([c,rows])=>`
+   <div class="sgroup">
+    <div class="shead sh-${c}">
+     <div class="shb ${c}">${c}</div>
+     <div><div class="sht" style="color:var(--${c.toLowerCase()})">${STATUS_NAME[c]}</div>
+      <div class="shd">${STATUS_DESC[c]}</div></div>
+     <div class="shc" style="color:var(--${c.toLowerCase()})">${rows.length}</div>
+    </div>
+    <div class="spgrid">${rows.map(t=>`
+     <button class="spcard" onclick="open_('${esc(t.id)}')">
+      <div class="spstripe" style="background:var(--${c.toLowerCase()})"></div>
+      <div class="sptop"><div>
+       <div class="spc">${esc(t.name)}</div>
+       <div class="sps">${esc(t.sci)}</div>
+       <div class="spl">${t.ho?"Ho: <b>"+esc(t.ho)+"</b>":""}${t.hi?" · Hindi: <b>"+esc(t.hi)+"</b>":""}</div>
+      </div><div class="sbadge s-${c}">${c}</div></div>
+      <div class="spbody">
+       ${t.threat?'<div class="spnote">'+esc(t.threat)+'</div>':""}
+       <div class="sprow">
+        ${t.family?'<div><div class="spdl">Family</div><div class="spdv">'+esc(t.family)+'</div></div>':""}
+        ${t.village||t.block?'<div><div class="spdl">Location</div><div class="spdv">'+esc(t.village||t.block)+'</div></div>':""}
+        ${t.habitat?'<div><div class="spdl">Habitat</div><div class="spdv">'+esc(t.habitat)+'</div></div>':""}
+        <div><div class="spdl">Tree ID</div><div class="spdv">${esc(t.id)}</div></div>
+       </div>
+       <div class="pfoot"><span class="prec">${t.recorder?"Recorded by <b>"+esc(t.recorder)+"</b>":""}</span>
+        <span class="pview">View entry →</span></div>
+      </div></button>`).join("")}</div>
+   </div>`).join("")
+  :emptyBox("Abhi koi threatened species darj nahi",
+    assessed?"Jo species assess ho chuki hain, sab Least Concern hain."
+    :"Sheet ke <code>Conservation Status</code> column mein IUCN status bharo — <b>sirf iucnredlist.org se dekh kar</b>, andaaza laga kar nahi. Jo species assess nahi hui, usko <code>Not assessed</code> hi rehne do.")}
+  <div style="margin-top:30px;font-family:'DM Mono',monospace;font-size:.62rem;color:var(--sage);letter-spacing:.05em;line-height:1.9">
+   ${assessed} of ${DATA.length} records have an IUCN status recorded · source: IUCN Red List (iucnredlist.org)
+  </div>
+ </div>`}
+
+/* ───────── 5. ABOUT ───────── */
+function renderAbout(){
+ el("page-6").innerHTML=`
+ <div class="phead"><div class="phead-in">
+  <div class="breadcrumb">Home › <b>About</b></div>
+  <h1 class="ptitle">About ARANYA &amp;<br>this <em>digital herbarium</em></h1>
+  <p class="psub" style="max-width:60ch">Not a government database, not a university collection — a record built by the people who live inside the forest.</p>
+ </div></div>
+
+ <div class="wrap"><div class="agrid">
+  <div>
+   <div class="eyebrow">The project</div>
+   <h2 class="title">ARANYA — <em>community-led forest restoration</em></h2>
+   <p class="body-text">ARANYA — <em>Action for Restoring Native Yields, Nature, and Youth Awareness</em> — is a four-year biodiversity and forest restoration initiative of LIVE Foundation, running across 50 villages and 15 Gram Panchayats in the Tonto and Noamundi Blocks of West Singhbhum, Jharkhand.</p>
+   <p class="body-text">This is the Saranda landscape — one of Asia's great Sal forests, and home to Ho and Mundari communities whose relationship with the forest is older than any conservation policy. ARANYA was designed to work <em>with</em> those communities rather than around them.</p>
+   <p class="body-text">The programme runs on five strategies: in-situ habitat restoration; community nurseries and biodiversity corridors; participatory documentation and monitoring — which is what this herbarium is; Van Saheli women-led stewardship; and eco-literacy with children and youth.</p>
+   <div class="pullq">
+    <p>Every entry in this herbarium starts with what a Van Saheli knows — the Ho name, the use, the season — before a scientific name is attached to it.</p>
+    <cite>Participatory documentation principle · Project ARANYA</cite>
+   </div>
+  </div>
+  <div>
+   <div class="eyebrow">Where it stands</div>
+   <div class="tl">
+    <div class="tli"><div class="tlleft"><div class="tldot"></div><div class="tlline"></div></div>
+     <div class="tlb"><div class="tllab">September 2025</div>
+      <div class="tlt">Proposal submitted to the HCLTech Grant, Edition XI, under the Biodiversity category.</div></div></div>
+    <div class="tli"><div class="tlleft"><div class="tldot"></div><div class="tlline"></div></div>
+     <div class="tlb"><div class="tllab">November 2026</div>
+      <div class="tlt">QR tree tagging begins in Tonto and Noamundi. This digital herbarium goes live at aranya.livefoundation.in — every tag links to its own record page.</div></div></div>
+    <div class="tli"><div class="tlleft"><div class="tldot"></div><div class="tlline"></div></div>
+     <div class="tlb"><div class="tllab">Target — Year 3</div>
+      <div class="tlt">1,000 QR-tagged trees and digital herbarium entries across the project villages.</div></div></div>
+    <div class="tli"><div class="tlleft"><div class="tldot"></div></div>
+     <div class="tlb"><div class="tllab">Target — Year 4</div>
+      <div class="tlt">500 ethnobotanical records, and publication of the dataset to GBIF.</div></div></div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="wrap" style="background:var(--parchment)">
+  <div class="eyebrow">The digital herbarium</div>
+  <h2 class="title">What makes this one <em>different</em></h2>
+  <p class="lede">Most herbaria are pressed specimens in institutional cabinets, reachable mainly by researchers. This one lives online, centres community knowledge, and names the people who documented each record.</p>
+  <div class="hgrid">
+   <div class="hcard"><span class="hci">🌿</span><div class="hct">Community-first</div>
+    <div class="hcd">Each record begins with the Ho or Mundari name, the use and the season — the scientific name is added after, not before.</div></div>
+   <div class="hcard"><span class="hci">📷</span><div class="hct">Field photographs</div>
+    <div class="hcd">Leaf, bark, flower, fruit — photographed during actual documentation walks, not pressed and filed away.</div></div>
+   <div class="hcard"><span class="hci">🌍</span><div class="hct">Located in place</div>
+    <div class="hcd">Every record is tied to the village and forest patch it came from, with GPS where it was taken.</div></div>
+   <div class="hcard"><span class="hci">🗣</span><div class="hct">Indigenous names first</div>
+    <div class="hcd">Ho and Mundari plant names come before Hindi or English. Those languages carry ecological knowledge built over centuries.</div></div>
+   <div class="hcard"><span class="hci">🔖</span><div class="hct">QR on the tree</div>
+    <div class="hcd">Each tagged tree carries a QR tag in the forest. Scanning it opens that tree's record — in the field, on a phone.</div></div>
+   <div class="hcard"><span class="hci">🌱</span><div class="hct">A living record</div>
+    <div class="hcd">Updated every field season. What you see today is not the final version — it grows as the Van Sahelis walk their forests.</div></div>
+  </div>
+ </div>
+
+ <div class="wrap">
+  <div class="eyebrow">The process</div>
+  <h2 class="title">From forest floor <em>to this page</em></h2>
+  <div class="howgrid">
+   <div class="howstep"><div class="hownum">🌿</div><div class="howlab">1 — Field walk</div>
+    <div class="howd">A Van Saheli identifies a plant in her village forest by its local name, use and season.</div></div>
+   <div class="howstep"><div class="hownum">📷</div><div class="howlab">2 — Documentation</div>
+    <div class="howd">Leaf, bark, flower, fruit are photographed. Local name, GPS, girth and height go into the Tree Register.</div></div>
+   <div class="howstep"><div class="hownum">📄</div><div class="howlab">3 — Verification</div>
+    <div class="howd">The scientific name, family and IUCN status are confirmed against regional flora and the Red List.</div></div>
+   <div class="howstep"><div class="hownum">🔖</div><div class="howlab">4 — Tagged &amp; published</div>
+    <div class="howd">A QR tag goes on the tree and the record is published here, with the recorder's name on it.</div></div>
+  </div>
+ </div>
+
+ <div class="wrap" style="background:var(--forest)">
+  <div class="eyebrow light">Support</div>
+  <h2 class="title light">This work is made <em>possible by</em></h2>
+  <div class="supgrid">
+   <div class="supcard"><div class="suporg">Primary funder</div>
+    <div class="supname">HCLTech Grant — Edition XI</div>
+    <p class="supdesc">Project ARANYA is supported by the HCLTech Grant under its Biodiversity category — covering Van Saheli training, field documentation and this digital platform.</p></div>
+   <div class="supcard"><div class="suporg">Community partners</div>
+    <div class="supname">The village communities of Tonto &amp; Noamundi</div>
+    <p class="supdesc">The real foundation of this work — Ho and Mundari communities across West Singhbhum, whose forest knowledge and daily participation make every record here possible.</p></div>
+   <div class="supcard"><div class="suporg">Implemented by</div>
+    <div class="supname">LIVE Foundation, Ranchi</div>
+    <p class="supdesc">A grassroots organisation working on forest rights, women's collectives, natural resource management and knowledge documentation across rural and tribal Jharkhand.</p></div>
+   <div class="supcard"><div class="suporg">Open data</div>
+    <div class="supname">Headed for GBIF</div>
+    <p class="supdesc">The herbarium is built on an open Tree Register, with the intention of publishing the verified dataset to the Global Biodiversity Information Facility.</p></div>
+  </div>
+ </div>`}
+
+/* ───────── BOOT ───────── */
+
+/* ───────── 6. WILD FOODS ───────── */
+function renderWild(){
+ const items=WILDFOODS.items||[];
+ const nph=items.reduce((a,b)=>a+b.photos.length,0);
+ const named=items.filter(i=>i.sci).length;
+ el("page-4").innerHTML=`
+ <div class="phead"><div class="phead-in">
+  <div class="breadcrumb">Home › <b>Wild Foods</b></div>
+  <h1 class="ptitle">Wild <em>foods</em></h1>
+  <p class="psub">Uncultivated foods gathered and named by the women of ${esc(WILDFOODS.source)}</p>
+ </div></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-n">${items.length}</div><div class="stat-l">Foods documented</div></div>
+  <div class="stat"><div class="stat-n">${nph}</div><div class="stat-l">Photographs</div></div>
+  <div class="stat"><div class="stat-n">${named}</div><div class="stat-l">Botanically identified</div></div>
+  <div class="stat"><div class="stat-n">1</div><div class="stat-l">Village</div></div>
+ </div>
+ <div class="wrap">
+  <p class="lede">These are foods that grow without being planted — leaves, shoots, tubers,
+   mushrooms and fruit that families in Kudamsada gather through the year. They are recorded here
+   first in <b>Ho</b>, the language they are known by, because that is the name that carries the
+   knowledge. Scientific names are added only once a specimen has been properly identified —
+   ${named?named+" so far":"none have been yet"}.</p>
+  <div class="wfgrid">
+  ${items.map(it=>{
+    const ph=it.photos.slice(0,3);
+    return `<div class="wfcard">
+     <div class="wfstrip${ph.length<2?" one":""}">
+      ${ph.map(p=>imgTag("",p.f,it.ho,"🌿")).join("")}
+     </div>
+     <div class="wfb">
+      <div class="wfho">${esc(it.ho)}</div>
+      ${it.hindi?`<div class="wfhi">Hindi · ${esc(it.hindi)}</div>`:""}
+      ${it.sci?`<div class="wfhi">${esc(it.sci)}</div>`:""}
+      <div class="wfmeta">
+       <span class="wftag">${esc(it.village)}</span>
+       <span class="wftag">${esc(it.block)} block</span>
+       ${it.season?'<span class="wftag">'+esc(it.season)+'</span>':""}
+       ${it.part?'<span class="wftag">'+esc(it.part)+'</span>':""}
+      </div>
+      <div class="wfn">${it.photos.length} photograph${it.photos.length===1?"":"s"}</div>
+      ${it.sci?"":'<div class="wfask">Botanical identification pending. Season, part eaten and preparation to be filled in with the Van Sahelis.</div>'}
+     </div></div>`}).join("")}
+  </div>
+  <div class="wfn" style="margin-top:28px">Photographed at ${esc(WILDFOODS.source)} · ${esc(WILDFOODS.asof)} ·
+   Names as given by the women who gather them.</div>
+ </div>`}
+
+const RENDER=[renderHome,renderBrowse,renderLocation,renderSaheli,renderWild,renderRare,renderAbout];
+function render(n){RENDER[n]()}
+
+function paintChrome(){
+ el("yr").textContent=new Date().getFullYear();
+ el("mtabs").innerHTML=PAGES.map((p,i)=>
+  `<button class="mnav-tab ${i?"":"active"}" onclick="go(${i})">${p}</button>`).join("");
+ [["navlogo","__EMBED__"],["footlogo","logo-full.png"]].forEach(([id,src])=>{
+  const n=el(id);n.src=(src==="__EMBED__"?LF_MARK:src);n.dataset.alt=altPath(src)||"photos/"+src;
+  n.onerror=function(){if(this.dataset.alt&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt;return}
+   if(id==="navmark"){this.parentElement.textContent="🌿"}else{this.style.display="none"}}})}
 
 (async function(){
-  let note="";
-  if(SHEET_CSV_URL){
-    try{
-      const res=await fetch(SHEET_CSV_URL,{cache:"no-store"});
-      if(!res.ok) throw new Error("HTTP "+res.status);
-      ALL=toObjects(parseCSV(await res.text()));
-    }catch(e){ ALL=DEMO_ROWS; note="Net slow hai — purani (offline) list dikha rahe hain."; }
-  } else {
-    ALL=DEMO_ROWS;
-    note="Demo mode — Sheet ka CSV link abhi <b>SHEET_CSV_URL</b> mein nahi daala gaya.";
-  }
-  buildFilters();
-  draw();
-  if(note) app.insertAdjacentHTML("afterbegin",'<div class="banner">'+note+'</div>');
+ paintChrome();
+ const SRC=[[SPECIES_CSV_URL,"Plant"],[ORCHID_CSV_URL,"Orchid"],
+            [BUTTERFLY_CSV_URL,"Butterfly"],[SHEET_CSV_URL,"Tagged Tree"]]
+           .filter(s=>s[0]);
+ let recs=null;
+ if(SRC.length){
+  try{
+   const parts=await Promise.all(SRC.map(async s=>{
+    const r=await fetch(s[0],{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return toObjects(parseCSV(await r.text())).map(o=>norm(o,s[1]))}));
+   recs=[].concat.apply([],parts).filter(x=>x.id);
+  }catch(e){recs=null;NOTE="Live sheet abhi nahi khula \u2014 offline snapshot dikha rahe hain."}
+ }
+ if(!recs||!recs.length){
+  recs=BUILTIN.records.map(fromRec);
+  if(!NOTE)NOTE="Records as of "+DATA_ASOF+"."+(BUILTIN.pending?" "+BUILTIN.pending+" aur specimens ki pehchaan baaki hai.":"");
+ }
+ DATA=recs;
+ if(NOTE)el("banner").innerHTML='<div class="banner">'+NOTE+'</div>';
+ const h=(location.hash||"").replace("#","");
+ const i=["home","browse","location","saheli","wild","rare","about"].indexOf(h);
+ RENDER.forEach((f,n)=>{try{f()}catch(err){console.error("page",n,err)}});
+ go(i>=0?i:0);
 })();
 </script>
-</body>
-</html>
+</body></html>
