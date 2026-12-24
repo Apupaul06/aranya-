@@ -465,6 +465,26 @@ footer.site{background:var(--ink);padding:40px clamp(16px,5vw,80px) 24px;border-
 .wfask{margin-top:10px;font-size:.84rem;color:var(--sage);line-height:1.5;
  padding-top:10px;border-top:1px solid var(--parchment-dark)}
 @media(max-width:560px){.wfgrid{grid-template-columns:1fr}}
+
+.hero-photo{position:absolute;inset:0;background-size:cover;background-position:center 42%;
+ filter:saturate(.88) contrast(1.04)}
+.hero-scrim{position:absolute;inset:0;background:
+ linear-gradient(100deg,rgba(11,28,16,.95) 0%,rgba(11,28,16,.88) 30%,rgba(11,28,16,.55) 62%,rgba(11,28,16,.34) 100%),
+ linear-gradient(to top,rgba(11,28,16,.86) 0%,rgba(11,28,16,.15) 48%,transparent 70%)}
+@media(max-width:700px){.hero-scrim{background:
+ linear-gradient(to top,rgba(11,28,16,.95) 0%,rgba(11,28,16,.72) 55%,rgba(11,28,16,.5) 100%)}}
+
+.mnav-logolink{display:flex;align-items:center;flex-shrink:0;text-decoration:none;
+ transition:opacity .25s,transform .25s}
+.mnav-logolink:hover{opacity:1;transform:translateY(-1px)}
+.mnav-logolink:hover .mnav-logo{opacity:1}
+.mnav-logolink:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+@media(max-width:860px){.mnav-logolink{display:none}}
+.flogolink{display:inline-block;transition:opacity .25s}
+.flogolink:hover{opacity:.75}
+.ptagf{max-width:calc(100% - 68px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgrid,.egrid{background:transparent;gap:1px}
+.pcard,.ecard{box-shadow:0 0 0 1px var(--parchment-dark)}
 </style>
 </head>
 <body>
@@ -475,7 +495,10 @@ footer.site{background:var(--ink);padding:40px clamp(16px,5vw,80px) 24px;border-
     <span class="mnav-name"><span>ARANYA</span> Herbarium</span>
   </a>
   <div class="mnav-tabs" id="mtabs"></div>
-  <img class="mnav-logo" id="navlogo" alt="LIVE Foundation">
+  <a class="mnav-logolink" href="https://livefoundation.in" target="_blank" rel="noopener"
+     title="LIVE Foundation — livefoundation.in">
+    <img class="mnav-logo" id="navlogo" alt="LIVE Foundation">
+  </a>
 </nav>
 
 <div id="banner"></div>
@@ -491,7 +514,10 @@ footer.site{background:var(--ink);padding:40px clamp(16px,5vw,80px) 24px;border-
 <footer class="site">
   <div class="frow">
     <div>
-      <img class="flogo" id="footlogo" alt="LIVE Foundation Ranchi">
+      <a href="https://livefoundation.in" target="_blank" rel="noopener" class="flogolink"
+         title="LIVE Foundation — livefoundation.in">
+        <img class="flogo" id="footlogo" alt="LIVE Foundation Ranchi">
+      </a>
       <div class="fbrand">ARANYA Digital Herbarium
         <span>A LIVE Foundation initiative · West Singhbhum, Jharkhand</span>
       </div>
@@ -535,6 +561,12 @@ const RECORD_PAGE = "t.html";
 
 // Herbarium sampark
 const CONTACT_EMAIL = "";
+
+// Hero ke peeche photo. Apni koi bhi photo ka naam yahan daalo,
+// ya "" karo toh sirf gradient rahega.
+const HERO_PHOTO = "photos/ARANYA-0006.jpg";
+// Photo kitni dikhe (0 = bilkul nahi, 1 = poori). 0.5-0.7 theek rehta hai.
+const HERO_STRENGTH = 0.62;
 
 // Snapshot ki tareekh — banner mein dikhti hai
 const DATA_ASOF = "24 December 2026";
@@ -695,7 +727,10 @@ function renderHome(){
 
  el("page-0").innerHTML=`
  <section class="hero">
-  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-bg"></div>
+  ${HERO_PHOTO?`<div class="hero-photo" style="background-image:url('${HERO_PHOTO}');opacity:${HERO_STRENGTH}"></div>
+  <div class="hero-scrim"></div>`:""}
+  <div class="hero-grid"></div>
   <svg class="hero-bot" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
    <ellipse cx="300" cy="350" rx="250" ry="300" fill="none" stroke="#4A7C5E" stroke-width="1"/>
    <ellipse cx="300" cy="350" rx="180" ry="220" fill="none" stroke="#4A7C5E" stroke-width=".8"/>

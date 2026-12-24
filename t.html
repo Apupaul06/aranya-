@@ -111,6 +111,14 @@ footer{margin-top:34px;padding:26px clamp(14px,4vw,28px) 30px;text-align:center;
 .fcap{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.09em;color:var(--sage);line-height:1.9}
 
 @media (max-width:420px){ .navlogo{display:none} .row{flex-direction:column;gap:3px} dt{flex:none} }
+
+.navlogolink{display:flex;align-items:center;flex-shrink:0;text-decoration:none;transition:transform .25s}
+.navlogolink:hover{transform:translateY(-1px)}
+.navlogolink:hover .navlogo{opacity:1}
+.navlogolink:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.flogolink{display:inline-block;transition:opacity .25s}
+.flogolink:hover{opacity:.75}
+@media (max-width:420px){ .navlogolink{display:none} }
 </style>
 </head>
 <body>
@@ -118,14 +126,20 @@ footer{margin-top:34px;padding:26px clamp(14px,4vw,28px) 30px;text-align:center;
 <nav>
   <span class="mark">🌿</span>
   <a class="brand" href="./"><span>ARANYA</span> Herbarium</a>
-  <img class="navlogo" id="navlogo" alt="LIVE Foundation">
+  <a href="https://livefoundation.in" target="_blank" rel="noopener" class="navlogolink"
+     title="LIVE Foundation — livefoundation.in">
+    <img class="navlogo" id="navlogo" alt="LIVE Foundation">
+  </a>
   <a class="navback" href="./">All records</a>
 </nav>
 
 <div id="app"><div class="state"><div class="spin"></div>Record load ho raha hai…</div></div>
 
 <footer>
-  <img class="flogo" id="footlogo" alt="LIVE Foundation Ranchi">
+  <a href="https://livefoundation.in" target="_blank" rel="noopener" class="flogolink"
+     title="LIVE Foundation — livefoundation.in">
+    <img class="flogo" id="footlogo" alt="LIVE Foundation Ranchi">
+  </a>
   <div class="fcap">Project ARANYA · LIVE Foundation · West Singhbhum, Jharkhand<br>
   Community-led in-situ conservation</div>
 </footer>
